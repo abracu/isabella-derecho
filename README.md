@@ -2,4 +2,4 @@
 
 Campus de formación jurídica para preparar el ingreso a la carrera de Derecho en Colombia.
 
-Sitio: https://abracu.github.io/isabella-derecho/
+Sitio: https://www.alfredobravocuero.co/isabella-derecho/
