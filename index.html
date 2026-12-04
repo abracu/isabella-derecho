@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isabella · Derecho</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE everyday learning held to the standard of a premium professional school: calm, exact, confident
+   IDEA a law school's private online campus, bound like a red pocket code: oxblood binding at the side, white paper pages
+   PICTURE the career route from colegio to tarjeta profesional, drawn across the welcome band, with her place marked in gold
+   COLOUR oxblood sidebar #5a0c1b, white pages on warm grey, crimson #9b1530 for actions, gold #c9a227 only for progress and her position
+   TYPE Libre Caslon Text for titles (the voice of legal print) + Inter for the interface
+   LAYOUT fixed oxblood sidebar + content column up to 1180px on a laptop; under 980px a top bar with a drawer, everything stacks */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f2,#0e0a0b);--sur:light-dark(#ffffff,#171112);--sur2:light-dark(#fbfaf9,#1d1617);--ink:light-dark(#17110f,#f2ecea);--mut:light-dark(#685d5f,#a99d9f);--line:light-dark(#e6e0dd,#2b2224);--ox:light-dark(#5a0c1b,#3a0811);--ox2:light-dark(#721127,#4d0b17);--cr:light-dark(#9b1530,#ea6a82);--gold:#c9a227;--ok:light-dark(#1f6f4a,#5cc994);--sh:0 1px 2px #0000000d,0 4px 16px #0000000a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.12;letter-spacing:-.015em;margin:0 0 .45em;text-wrap:balance}
+h1{font-size:clamp(30px,3.6vw,42px)}h2{font-size:clamp(23px,2.4vw,28px)}h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 .85em}a{color:var(--cr);text-underline-offset:3px}
+.app{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100%}
+/* sidebar */
+.side{background:var(--ox);color:#fff;position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:22px 16px 16px;overflow-y:auto}
+.brand{display:flex;gap:12px;align-items:center;color:#fff;text-decoration:none;padding:0 8px 22px;border-bottom:1px solid #ffffff1f;margin-bottom:12px}
+.brand b{font-family:"Libre Caslon Text",Georgia,serif;font-size:20px;font-weight:400;display:block;line-height:1.15}
+.brand small{font-size:12.5px;color:#f1d9de;display:block}
+.grp{font-size:13px;color:#e9c9cf;margin:18px 10px 6px;font-weight:600}
+.side nav a{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;padding:9px 10px;border-radius:8px;font-size:15px;font-weight:500;min-height:42px}
+.side nav a svg{flex:none;opacity:.8}
+.side nav a:hover{background:#ffffff14}
+.side nav a[aria-current]{background:#fff;color:var(--ox)}
+.side nav a[aria-current] svg{opacity:1}
+.me{margin-top:auto;display:flex;gap:12px;align-items:center;padding:14px 8px 0;border-top:1px solid #ffffff1f}
+.me input{background:transparent;border:0;color:#fff;font:600 15px Inter,sans-serif;padding:2px 0;min-height:0;width:100%;border-bottom:1px dashed #ffffff55;border-radius:0}
+.me small{color:#e9c9cf;font-size:13px}
+.topbar{display:none}
+/* main */
+main{padding:clamp(20px,3vw,40px) max(4vw,16px) 60px}
+.page{max-width:1180px;margin:0 auto}
+.crumb{font-size:14px;color:var(--mut);margin-bottom:10px}
+.crumb a{color:var(--mut)}
+.lead{font-size:17.5px;color:var(--mut);max-width:70ch}
+.card{background:var(--sur);border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:var(--sh)}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.g3{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mut{color:var(--mut)}.sm{font-size:14.5px}
+.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--cr);background:var(--cr);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.btn.sec{background:var(--sur);color:var(--ink);border-color:var(--line)}
+.btn.sec:hover{border-color:var(--mut)}
+.btn:hover{filter:brightness(1.07)}.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.between{justify-content:space-between}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--sur);border:1px solid var(--line);border-radius:10px;padding:11px 12px;min-height:44px;width:100%}
+textarea{min-height:88px;resize:vertical}
+label{font-weight:600;font-size:14.5px;display:block;margin:14px 0 5px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:20px;background:color-mix(in srgb,var(--cr) 10%,transparent);color:var(--cr);white-space:nowrap}
+.chip.ok{background:color-mix(in srgb,var(--ok) 13%,transparent);color:var(--ok)}
+.chip.n{background:var(--sur2);color:var(--mut);border:1px solid var(--line)}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:6px}
+/* welcome band */
+.welcome{background:var(--ox);color:#fff;border-radius:16px;padding:clamp(22px,3vw,36px);position:relative;overflow:hidden}
+.welcome h1{color:#fff;margin-bottom:.3em}
+.welcome p{color:#f3dde1;max-width:62ch}
+.welcome::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;border:40px solid #ffffff0d}
+.route{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));position:relative;z-index:1}
+.route li{position:relative;padding:40px 10px 0 0;font-size:13.5px;line-height:1.35;color:#f3dde1}
+.route li::before{content:"";position:absolute;top:13px;left:0;right:0;height:4px;background:#ffffff30}
+.route li:first-child::before{left:12px}.route li:last-child::before{right:auto;width:12px}
+.route .dot{position:absolute;top:4px;left:0;width:22px;height:22px;border-radius:50%;background:var(--ox);border:3px solid #ffffff80}
+.route li.now .dot{background:var(--gold);border-color:#fff;width:28px;height:28px;top:1px;left:-3px}
+.route li.now .dot::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--gold);animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{from{transform:scale(.7);opacity:1}to{transform:scale(1.45);opacity:0}}
+@media(prefers-reduced-motion:reduce){.route li.now .dot::after{animation:none;opacity:.5}}
+.route b{display:block;color:#fff;font-size:14.5px;font-weight:600}
+.route li.now b{color:var(--gold)}
+/* kpi */
+.kpi{display:flex;gap:16px;align-items:center}
+.kpi .v{font-family:"Libre Caslon Text",Georgia,serif;font-size:30px;line-height:1;white-space:nowrap}
+.kpi .l{font-size:14px;color:var(--mut);line-height:1.35}
+.ring{flex:none}
+.ring circle{fill:none;stroke-width:7}
+/* modules */
+.mod{display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:border-color .15s}
+.mod:hover{border-color:var(--cr)}
+.mod .num{font-family:"Libre Caslon Text",Georgia,serif;font-size:15px;color:var(--cr);margin-bottom:6px}
+.mod h3{margin-bottom:.35em}
+.mod p{flex:1}
+.mod .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13.5px;color:var(--mut);margin-top:10px}
+.mod .bar{margin-top:10px}
+/* lesson */
+.lgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.prose{font-size:17px;line-height:1.7}
+.prose p,.prose ul,.prose ol{max-width:72ch}
+.prose ul{padding-left:1.25em}.prose li{margin-bottom:.35em}
+.obj{border-left:3px solid var(--gold);padding:4px 0 4px 16px;margin:18px 0 24px}
+.obj b{display:block;font-size:14px;margin-bottom:4px}
+.key{background:var(--sur2);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:22px 0}
+.key h3{font-size:16px;margin-bottom:8px}
+.key ul{margin:0;padding-left:1.2em}
+.src{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:12px 0}
+.vid{display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;background:var(--sur);border:1px solid var(--line);border-radius:12px;padding:12px;transition:border-color .15s}
+.vid:hover{border-color:var(--cr)}
+.vid .th{flex:none;width:82px;height:56px;border-radius:8px;background:linear-gradient(135deg,#2a1216,#5a0c1b);display:grid;place-items:center}
+.vid b{display:block;font-size:14.5px;line-height:1.35;font-weight:600}
+.vid small{color:var(--mut);font-size:13px}
+.toc{position:sticky;top:24px}
+.toc a{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14.5px;line-height:1.4}
+.toc a:hover{background:var(--sur2)}
+.toc a[aria-current]{background:color-mix(in srgb,var(--cr) 9%,transparent);color:var(--cr);font-weight:600}
+.tick{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;margin-top:1px}
+.tick.on{background:var(--ok);border-color:var(--ok)}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px;margin-top:28px}
+.steps{counter-reset:s;list-style:none;padding:0!important}
+.steps li{counter-increment:s;position:relative;padding:0 0 12px 42px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--cr);color:var(--cr);font-weight:700;display:grid;place-items:center;font-size:14px}
+/* lists */
+.list{display:grid;gap:12px}
+.item{background:var(--sur);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.artn{font-family:"Libre Caslon Text",Georgia,serif;font-size:32px;color:var(--cr);line-height:1;min-width:2.2ch}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line)}
+.tbl td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border:0}
+.scroll{overflow-x:auto}
+/* flashcard / quiz */
+.fc{width:100%;min-height:300px;border:0;border-radius:16px;background:var(--ox);color:#fff;padding:36px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;font:inherit;position:relative;overflow:hidden}
+.fc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--gold)}
+.fc .t{font-family:"Libre Caslon Text",Georgia,serif;font-size:clamp(26px,4vw,40px);line-height:1.15}
+.fc .d{font-size:18px;margin-top:16px;color:#f3dde1;max-width:46ch}
+.fc .h{font-size:13.5px;color:#e9c9cf;margin-top:18px}
+.opts{display:grid;gap:10px;margin:18px 0}
+.opt{text-align:left;font:inherit;color:inherit;background:var(--sur);border:1px solid var(--line);border-radius:10px;padding:13px 16px;cursor:pointer;min-height:50px;display:flex;gap:12px;align-items:center}
+.opt .lt{flex:none;width:28px;height:28px;border-radius:8px;background:var(--sur2);border:1px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:13px}
+.opt:hover:not(:disabled){border-color:var(--cr)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,var(--sur))}
+.opt.wrong{border-color:var(--cr);background:color-mix(in srgb,var(--cr) 8%,var(--sur))}
+details.item{padding:0 20px}
+summary{cursor:pointer;padding:16px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;color:var(--mut);font-weight:400}
+details[open] summary::after{content:"–"}
+.check{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line);cursor:pointer;margin:0;font-weight:400;font-size:16px}
+.check input{width:22px;height:22px;min-height:0;flex:none;margin-top:3px;accent-color:var(--cr)}
+.check .wk{font-family:"Libre Caslon Text",Georgia,serif;font-size:18px;color:var(--cr);width:4.2em;flex:none;white-space:nowrap}
+.check.on .tx{color:var(--mut);text-decoration:line-through}
+.note{font-size:13.5px;color:var(--mut);margin-top:8px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:10px;font-weight:600;font-size:14.5px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
+.toast.on{opacity:1}
+.hide{display:none!important}
+.scrim{display:none}
+@media(max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.lgrid{grid-template-columns:minmax(0,1fr)}.toc{position:static}}
+@media(max-width:980px){
+.app{grid-template-columns:minmax(0,1fr)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ox);color:#fff;padding:10px 16px;position:sticky;top:0;z-index:30}
+.topbar .brand{border:0;padding:0;margin:0}
+.menu{background:transparent;border:1px solid #ffffff40;color:#fff;border-radius:10px;min-height:44px;padding:0 14px;font:600 15px Inter,sans-serif;cursor:pointer}
+.side{position:fixed;left:0;top:0;bottom:0;width:min(300px,86vw);z-index:40;transform:translateX(-102%);transition:transform .22s}
+.side.open{transform:none}
+.scrim.on{display:block;position:fixed;inset:0;background:#0007;z-index:35}
+.side>.brand{display:none}}
+@media(max-width:760px){.g2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+.route{grid-template-columns:minmax(0,1fr);margin-top:18px}
+.route li{padding:0 0 16px 42px;min-height:44px}
+.route li::before{top:0;bottom:0;left:10px;right:auto;width:4px;height:auto}
+.route li:first-child::before{left:10px;top:12px}.route li:last-child::before{width:4px;bottom:auto;height:12px}
+.route .dot{top:0}.route li.now .dot{top:-3px;left:-3px}
+.g4{grid-template-columns:minmax(0,1fr)}
+.card{padding:18px}.fc{padding:24px;min-height:240px}
+.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}}
+</style>
+</head>
+<body>
+<div class="topbar"><a class="brand" href="#inicio"><svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><rect x="4" y="3" width="21" height="25" rx="2" fill="#c9a227"/><rect x="7" y="3" width="3" height="25" fill="#9c7c16"/><rect x="12" y="9" width="10" height="2" fill="#5a0c1b"/><rect x="12" y="13" width="7" height="2" fill="#5a0c1b"/></svg><b class="bn">Isabella · Derecho</b></a><button class="menu" id="menuBtn" aria-controls="side" aria-expanded="false">Menú</button></div>
+<div class="scrim" id="scrim"></div>
+<div class="app">
+<aside class="side" id="side">
+  <a class="brand" href="#inicio"><svg width="34" height="34" viewBox="0 0 30 30" aria-hidden="true"><rect x="4" y="3" width="21" height="25" rx="2" fill="#c9a227"/><rect x="7" y="3" width="3" height="25" fill="#9c7c16"/><rect x="12" y="9" width="10" height="2" fill="#5a0c1b"/><rect x="12" y="13" width="7" height="2" fill="#5a0c1b"/></svg><span><b class="bn">Isabella · Derecho</b><small>Campus de formación jurídica</small></span></a>
+  <nav id="nav" aria-label="Secciones"></nav>
+  <div class="me"><svg class="ring" width="44" height="44" viewBox="0 0 44 44" id="meRing"></svg><div style="flex:1"><label for="nameIn" class="hide">Tu nombre</label><input id="nameIn" maxlength="30" aria-label="Tu nombre"><small id="meTxt"></small></div></div>
+</aside>
+<main><div class="page" id="view"></div></main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ================= DATOS ================= */
+const YT=id=>"https://www.youtube.com/watch?v="+id;
+const YS=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q);
+
+const ROUTE=[["Hoy","Colegio y preparación"],["Sem. 1–2","Fundamentos"],["Sem. 3–4","Civil y constitucional"],["Sem. 5–6","Penal, procesal, administrativo"],["Sem. 7–10","Consultorio jurídico"],["Saber Pro","Examen de Estado"],["Grado","Judicatura o monografía"],["Abogada","Tarjeta profesional"]];
+const RUTA_INFO=[
+ ["Hoy: colegio y preparación","Lo que hagas ahora es ventaja real. Lectura crítica, escritura diaria, inglés y argumentación oral. En Saber 11, lectura crítica y sociales y ciudadanas pesan en la admisión y en las becas para Derecho."],
+ ["Semestres 1 y 2: fundamentos","Introducción al derecho, teoría del Estado, historia del derecho, Constitución general, derecho romano en muchas facultades, expresión oral y escrita, personas y familia. Quien llega sabiendo leer una sentencia y hacer una ficha jurisprudencial lleva meses de ventaja."],
+ ["Semestres 3 y 4: civil y constitucional","Bienes, obligaciones, contratos, derechos fundamentales y organización del Estado. Obligaciones suele ser la asignatura más exigente de la carrera."],
+ ["Semestres 5 y 6: penal, procesal y administrativo","Derecho penal general y especial, procedimiento penal acusatorio (Ley 906 de 2004), Código General del Proceso (Ley 1564 de 2012), derecho administrativo y CPACA (Ley 1437 de 2011), laboral individual y comercial."],
+ ["Semestres 7 a 10: consultorio jurídico","Atención de casos reales de personas de escasos recursos bajo supervisión docente (Ley 2113 de 2021): tutelas, derechos de petición, demandas y conciliaciones."],
+ ["Saber Pro","Examen de Estado de calidad de la educación superior, obligatorio para graduarse. Evalúa lectura crítica, razonamiento cuantitativo, competencias ciudadanas, comunicación escrita, inglés y competencias específicas de Derecho."],
+ ["Requisito de grado","Cada facultad fija sus opciones: monografía, judicatura (práctica en un despacho o entidad pública), pasantía, diplomado o preparatorios. Conviene conocerlas desde primer semestre."],
+ ["Tarjeta profesional","Con el título se solicita la tarjeta profesional ante el Consejo Superior de la Judicatura (Registro Nacional de Abogados). La Ley 1905 de 2018 creó un examen de Estado como requisito para obtenerla: verifica su reglamentación vigente al graduarte. Desde entonces rige el Código Disciplinario del Abogado (Ley 1123 de 2007)."]
+];
+
+/* Cada lección: id, t título, min, o objetivo, b cuerpo, k claves, s fuentes, v videos [título,id], q búsqueda */
+const MODS=[
+{id:"m1",t:"Introducción al derecho",d:"Norma jurídica, fuentes, jerarquía normativa y ramas del derecho.",L:[
+ {id:"l11",t:"Derecho, norma y Estado",min:10,o:"Distinguir la norma jurídica de otras normas sociales e identificar su estructura.",b:`<p>El derecho es el conjunto de normas que regulan la conducta en sociedad y cuyo cumplimiento puede exigir el Estado, incluso mediante la fuerza legítima. Esa <b>coercibilidad</b> lo diferencia de la moral, la religión o los usos sociales.</p><p>Toda norma jurídica tiene un <b>supuesto de hecho</b> (si ocurre X) y una <b>consecuencia jurídica</b> (entonces debe ser Y). Separar ambas partes es el primer hábito del razonamiento jurídico.</p>`,k:["Norma = supuesto de hecho + consecuencia jurídica.","Derecho objetivo: el conjunto de normas. Derecho subjetivo: la facultad que esas normas reconocen a una persona.","Derecho positivo: el vigente y aplicable."],s:["Constitución, art. 4"],v:[["La norma jurídica: definición, estructura, sanciones y ejemplos (tema general)", "7DBzGWhi1p8"],["¿Qué es la norma jurídica? (tema general)", "8NQbBdxS_I8"]],q:"introducción al derecho norma jurídica clase universidad Colombia"},
+ {id:"l12",t:"Fuentes del derecho en Colombia",min:12,o:"Explicar el artículo 230 y el valor del precedente judicial.",b:`<p>El artículo 230 de la Constitución dispone que los jueces solo están sometidos al <b>imperio de la ley</b>, y que la equidad, la jurisprudencia, los principios generales del derecho y la doctrina son <b>criterios auxiliares</b>.</p><p>La Corte Constitucional ha precisado que el <b>precedente</b> de las altas cortes es vinculante: un juez solo puede apartarse de él si lo identifica y expone razones suficientes. Por eso la carrera exige estudiar jurisprudencia desde el primer semestre.</p>`,k:["Fuente principal: la ley en sentido material (Constitución, leyes, decretos).","Criterios auxiliares: equidad, jurisprudencia, principios generales y doctrina.","El precedente de las altas cortes vincula a los jueces."],s:["Constitución, art. 230"],v:[["¿Cuáles son elementos del precedente judicial?","ZGfx8kyUKMA"]],q:"artículo 230 Constitución fuentes del derecho precedente judicial Colombia"},
+ {id:"l13",t:"Jerarquía normativa",min:12,o:"Ordenar las normas del sistema colombiano y aplicar las reglas de solución de conflictos.",b:`<p>Las normas tienen jerarquía: una inferior no puede contradecir a una superior. El artículo 4 llama a la Constitución <b>norma de normas</b>; junto a ella está el bloque de constitucionalidad (art. 93).</p><ul><li>Constitución y bloque de constitucionalidad.</li><li>Leyes estatutarias y orgánicas.</li><li>Leyes ordinarias y decretos con fuerza de ley.</li><li>Decretos reglamentarios.</li><li>Ordenanzas, acuerdos y resoluciones.</li><li>Actos particulares: contratos, sentencias, actos administrativos individuales.</li></ul>`,k:["Ante una incompatibilidad con la Constitución se aplica la Constitución (excepción de inconstitucionalidad).","Ley posterior deroga la anterior; ley especial prevalece sobre la general."],s:["Constitución, arts. 4 y 93","Ley 153 de 1887"],v:[["Pirámide de Kelsen. Sistema normativo colombiano","Mw5GU1kjsrw"],["La jerarquía normativa: pirámide de Kelsen y supremacía constitucional","d27Y8VM0EDo"],["Artículo 4 de la Constitución: la Constitución como norma de normas", "iS2MM87QZGQ"]],q:"pirámide de Kelsen Colombia jerarquía normativa"},
+ {id:"l14",t:"Ramas del derecho",min:8,o:"Clasificar las áreas del derecho y reconocer sus objetos de estudio.",b:`<p><b>Derecho público</b>: relaciones en las que el Estado actúa con su poder. Constitucional, administrativo, penal, tributario, internacional público.</p><p><b>Derecho privado</b>: relaciones entre particulares en pie de igualdad. Civil y comercial.</p><p><b>Derecho social</b>: protege a la parte en situación de debilidad. Laboral y seguridad social; para buena parte de la doctrina, también familia.</p>`,k:["La clasificación orienta el estudio, pero en la práctica las áreas se cruzan constantemente."],s:[],v:[["Las ramas del derecho: público, privado y social (tema general)", "PSaPfGYKvOA"]],q:"ramas del derecho público privado social explicación"}
+]},
+{id:"m2",t:"Constitución y Estado",d:"Estado social de derecho, poder público y mecanismos de protección de derechos.",L:[
+ {id:"l21",t:"Estado social de derecho",min:12,o:"Comprender el artículo 1 y su influencia en toda la interpretación constitucional.",b:`<p>El artículo 1 define a Colombia como un <b>Estado social de derecho</b>, organizado como república unitaria, descentralizada, con autonomía de sus entidades territoriales, democrática, participativa y pluralista, fundada en el respeto de la dignidad humana, el trabajo, la solidaridad y la prevalencia del interés general.</p><p>El adjetivo “social” implica que el Estado no solo debe abstenerse de vulnerar derechos, sino actuar para garantizar condiciones materiales de vida digna. Este principio explica buena parte de la jurisprudencia de la Corte Constitucional.</p>`,k:["La Constitución de 1991 fue expedida por una Asamblea Nacional Constituyente y reemplazó la de 1886.","Dignidad humana: fundamento del orden constitucional."],s:["Constitución, arts. 1 y 2","Sentencia T-406 de 1992"],v:[["Constitución de 1991: ¿qué es y para qué sirve?","6SpgwsYPpuk"],["Colombia, Estado social de derecho","Zrm-yltcVrM"]],q:"Estado social de derecho Colombia artículo 1 Constitución 1991"},
+ {id:"l22",t:"Las ramas del poder público",min:12,o:"Identificar ramas, órganos de control y su función.",b:`<p>El artículo 113 organiza el poder público:</p><ul><li><b>Legislativa</b>: Congreso (Senado y Cámara). Expide leyes, reforma la Constitución y ejerce control político.</li><li><b>Ejecutiva</b>: Presidente, ministros, gobernadores y alcaldes. Gobierna y reglamenta.</li><li><b>Judicial</b>: altas cortes, tribunales, jueces y Fiscalía.</li><li><b>Órganos de control</b>: Procuraduría y Defensoría del Pueblo (Ministerio Público) y Contraloría.</li><li><b>Organización electoral</b>: Registraduría y Consejo Nacional Electoral.</li></ul>`,k:["Separación de poderes con colaboración armónica entre los órganos."],s:["Constitución, art. 113"],v:[["Explicación de la Constitución Política de Colombia: estructura y organización","RVJzxMH_jEU"]],q:"ramas del poder público Colombia artículo 113 explicación"},
+ {id:"l23",t:"Mecanismos de protección de derechos",min:15,o:"Elegir el mecanismo adecuado según el derecho afectado.",b:`<ul><li><b>Acción de tutela</b> (art. 86; Decreto 2591 de 1991): protege derechos fundamentales. El juez decide en máximo diez días.</li><li><b>Habeas corpus</b> (art. 30): frente a la privación ilegal de la libertad. Se resuelve en 36 horas.</li><li><b>Acción de cumplimiento</b> (art. 87): para exigir que una autoridad cumpla una ley o acto administrativo.</li><li><b>Acciones populares y de grupo</b> (art. 88; Ley 472 de 1998): derechos colectivos y daños a un grupo.</li><li><b>Derecho de petición</b> (art. 23; Ley 1755 de 2015): respuesta general en 15 días hábiles.</li><li><b>Acción pública de inconstitucionalidad</b> (art. 241): cualquier ciudadano puede demandar una ley.</li></ul>`,k:["La tutela es subsidiaria: procede cuando no existe otro medio eficaz o para evitar un perjuicio irremediable."],s:["Constitución, arts. 23, 30, 86, 87, 88","Decreto 2591 de 1991","Ley 1755 de 2015"],v:[["Acción de tutela: ¿qué es y de dónde surgió?","hxsYnwzgEi4"],["Procuraduría: guía completa de la Ley 1755 de 2015","TV2ORZn7Yhw"]],q:"acción de tutela Colombia artículo 86 explicación"},
+ {id:"l24",t:"Reforma de la Constitución",min:8,o:"Conocer las vías de reforma y la doctrina de la sustitución.",b:`<p>El artículo 374 prevé tres vías: <b>acto legislativo</b> del Congreso, <b>Asamblea Nacional Constituyente</b> o <b>referendo</b>. La Corte Constitucional ha sostenido que el poder de reforma puede modificar la Constitución pero no <b>sustituirla</b> por otra (sentencia C-551 de 2003).</p>`,k:["Acto legislativo: reforma constitucional tramitada por el Congreso."],s:["Constitución, art. 374","Sentencia C-551 de 2003"],v:[["Control de la reforma constitucional y test de sustitución", "stZs_wu_NR0"]],q:"sustitución de la Constitución Corte Constitucional explicación"}
+]},
+{id:"m3",t:"Organización judicial",d:"Jurisdicciones, altas cortes, instancias y recursos.",L:[
+ {id:"l31",t:"Jurisdicciones y altas cortes",min:12,o:"Ubicar cada conflicto en la jurisdicción competente.",b:`<ul><li><b>Ordinaria</b> (civil, familia, laboral, penal): Corte Suprema de Justicia.</li><li><b>Contencioso administrativa</b>: Consejo de Estado.</li><li><b>Constitucional</b>: Corte Constitucional.</li><li><b>Disciplinaria</b>: Comisión Nacional de Disciplina Judicial, que también juzga a los abogados.</li><li><b>Especiales</b>: indígena (art. 246), jueces de paz (art. 247) y Jurisdicción Especial para la Paz.</li></ul><p>El gobierno y la administración de la Rama corresponden al <b>Consejo Superior de la Judicatura</b>.</p>`,k:["Cuatro altas cortes: Corte Suprema, Consejo de Estado, Corte Constitucional y Comisión Nacional de Disciplina Judicial."],s:["Constitución, arts. 234, 237, 241, 257A"],v:[["¿Qué hace la Corte Constitucional?","wCgxaxpq_tg"],["30 años de la Corte Constitucional de Colombia","OJmmQZKvjM4"]],q:"jurisdicciones Rama Judicial Colombia altas cortes explicación"},
+ {id:"l32",t:"Instancias y recursos",min:10,o:"Distinguir recursos ordinarios y extraordinarios.",b:`<p>La <b>primera instancia</b> la decide el juez que conoce inicialmente; la <b>segunda</b>, el superior que resuelve la apelación.</p><ul><li><b>Reposición</b>: ante el mismo juez, para que revoque o reforme su auto.</li><li><b>Apelación</b>: ante el superior jerárquico.</li><li><b>Casación</b>: extraordinario, ante la Corte Suprema, por errores de derecho.</li><li><b>Revisión</b>: extraordinario, contra sentencias ejecutoriadas por causales taxativas.</li></ul>`,k:["Auto: decisión sobre el trámite. Sentencia: decide el fondo.","Ejecutoria: la decisión queda en firme."],s:["Código General del Proceso, arts. 318 y ss."],v:[["Los recursos ordinarios en el Código General del Proceso", "7COe4EyGgbo"],["Casación en el Código General del Proceso (Ley 1564 de 2012)", "jdkl9ACAlcw"]],q:"recursos reposición apelación casación Código General del Proceso explicación"},
+ {id:"l33",t:"Sujetos procesales",min:8,o:"Reconocer el papel de cada interviniente.",b:`<ul><li><b>Demandante</b> y <b>demandado</b> en procesos civiles, laborales y administrativos.</li><li>En penal: <b>Fiscalía</b>, <b>defensa</b>, <b>víctima</b> y <b>Ministerio Público</b>.</li><li><b>Juez de control de garantías</b>: protege los derechos durante la investigación.</li><li><b>Juez de conocimiento</b>: dirige el juicio y dicta sentencia.</li></ul>`,k:["Por regla general se actúa mediante abogado con poder especial."],s:["Ley 906 de 2004"],v:[["Qué es un juez de control de garantías (Acto Legislativo 03 de 2002, art. 250)", "JvaM2GAoLoc"]],q:"juez de control de garantías juez de conocimiento Colombia"}
+]},
+{id:"m4",t:"Derecho civil",d:"Personas, capacidad, contratos, obligaciones y responsabilidad.",L:[
+ {id:"l41",t:"Personas y capacidad",min:10,o:"Diferenciar capacidad de goce y de ejercicio.",b:`<p>El Código Civil (Ley 57 de 1887) tiene su origen en la obra de Andrés Bello para Chile. Distingue la <b>persona natural</b> y la <b>persona jurídica</b>.</p><p>La <b>capacidad de goce</b> es la aptitud para ser titular de derechos; la <b>capacidad de ejercicio</b>, para ejercerlos por sí mismo. La mayoría de edad se alcanza a los 18 años. Los impúberes (menores de 14) son absolutamente incapaces; los menores adultos (14 a 18), relativamente incapaces.</p>`,k:["Desde la Ley 1996 de 2019 las personas mayores de edad con discapacidad tienen plena capacidad legal y pueden contar con apoyos."],s:["Código Civil, arts. 74, 1503, 1504","Ley 1996 de 2019"],v:[["La capacidad legal de las personas en Colombia (parte 1)","ohmb7kRkZP4"],["La capacidad legal de las personas en Colombia (parte 2)","3ya27Z32je0"]],q:"capacidad de goce y de ejercicio Código Civil colombiano"},
+ {id:"l42",t:"El contrato",min:12,o:"Verificar los requisitos de validez de un contrato.",b:`<p>Contrato es el acto por el cual una parte se obliga para con otra a dar, hacer o no hacer alguna cosa (art. 1495). El artículo 1502 exige:</p><ul><li><b>Capacidad</b> legal.</li><li><b>Consentimiento</b> libre de vicios: error, fuerza y dolo.</li><li><b>Objeto lícito</b>.</li><li><b>Causa lícita</b>.</li></ul><p>Conforme al artículo 1602, todo contrato legalmente celebrado es <b>ley para las partes</b>.</p>`,k:["Nulidad absoluta: objeto o causa ilícitos, incapacidad absoluta. Nulidad relativa: vicios del consentimiento, incapacidad relativa (art. 1741)."],s:["Código Civil, arts. 1495, 1502, 1602, 1741"],v:[["Elementos esenciales de los contratos en Colombia","XLhQNXSxGls"]],q:"requisitos de validez del contrato artículo 1502 Código Civil colombiano"},
+ {id:"l43",t:"Las obligaciones",min:12,o:"Identificar fuentes, grados de culpa y modos de extinción.",b:`<p>La obligación es un vínculo jurídico por el cual un <b>deudor</b> debe una prestación a un <b>acreedor</b>. Sus fuentes (art. 1494): contratos, cuasicontratos, delitos, cuasidelitos y la ley.</p><p>El artículo 63 distingue culpa grave, leve y levísima, y define el <b>dolo</b> como la intención positiva de inferir injuria a la persona o propiedad de otro.</p>`,k:["Modos de extinción (art. 1625): pago, novación, transacción, remisión, compensación, confusión, prescripción, entre otros."],s:["Código Civil, arts. 63, 1494, 1625"],v:[["El origen de las obligaciones: efectos y formas de extinción en el derecho colombiano","P1nrgg28IfI"]],q:"teoría general de las obligaciones Colombia clase"},
+ {id:"l44",t:"Responsabilidad civil",min:10,o:"Reconocer los elementos de la responsabilidad.",b:`<p>Quien causa daño a otro con culpa o dolo está obligado a indemnizarlo (art. 2341). Elementos: <b>hecho</b>, <b>daño</b> cierto y <b>nexo causal</b>. Puede ser <b>contractual</b> o <b>extracontractual</b>.</p>`,k:["En actividades peligrosas, como la conducción, opera un régimen de culpa presunta (art. 2356 y jurisprudencia de la Corte Suprema)."],s:["Código Civil, arts. 2341 y 2356"],v:[["Responsabilidad contractual y extracontractual en Colombia","0TMIkrRDLuU"],["Responsabilidad civil extracontractual en accidentes de tránsito en Colombia","-LajrzwRdRc"]],q:"responsabilidad civil extracontractual Colombia elementos"}
+]},
+{id:"m5",t:"Derecho penal",d:"Teoría del delito, causales de ausencia de responsabilidad y proceso acusatorio.",L:[
+ {id:"l51",t:"La conducta punible",min:12,o:"Analizar una conducta con las categorías del artículo 9.",b:`<p>Para que una conducta sea punible debe ser <b>típica, antijurídica y culpable</b> (Código Penal, Ley 599 de 2000, art. 9).</p><ul><li><b>Tipicidad</b>: descrita previamente en la ley como delito.</li><li><b>Antijuridicidad</b>: lesiona o pone en peligro, sin justa causa, un bien jurídico.</li><li><b>Culpabilidad</b>: es reprochable a su autor.</li></ul><p>Modalidades: <b>dolo</b>, <b>culpa</b> y <b>preterintención</b> (art. 21).</p>`,k:["Principio de legalidad: no hay delito ni pena sin ley previa."],s:["Ley 599 de 2000, arts. 6, 9, 21"],v:[["Derecho penal: la tipicidad (tema general)", "D-iKu4zeKII"]],q:"teoría del delito tipicidad antijuridicidad culpabilidad Colombia"},
+ {id:"l52",t:"Ausencia de responsabilidad",min:10,o:"Aplicar los requisitos de la legítima defensa.",b:`<p>El artículo 32 regula las causales de ausencia de responsabilidad, entre ellas la <b>legítima defensa</b> (repeler una agresión actual o inminente e injusta, con defensa proporcionada), el <b>estado de necesidad</b> y el <b>cumplimiento de un deber legal</b>.</p><p>Los adolescentes de 14 a 18 años responden en el Sistema de Responsabilidad Penal para Adolescentes (Ley 1098 de 2006), de finalidad pedagógica y restaurativa.</p>`,k:["La legítima defensa exige proporcionalidad; el exceso es punible."],s:["Ley 599 de 2000, art. 32","Ley 1098 de 2006"],v:[["Legítima defensa: art. 32, num. 6, del Código Penal colombiano", "goOH2qSCfpE"],["Legítima defensa y uso de la fuerza: cómo aplica en Colombia", "qPN0wp0khv4"]],q:"legítima defensa Código Penal colombiano artículo 32"},
+ {id:"l53",t:"El proceso penal acusatorio",min:14,o:"Describir las etapas del procedimiento de la Ley 906 de 2004.",b:`<ol class="steps"><li>Noticia criminal: denuncia, querella o flagrancia.</li><li>Indagación por Fiscalía y policía judicial.</li><li>Formulación de imputación ante juez de control de garantías.</li><li>Eventual medida de aseguramiento.</li><li>Escrito y audiencia de acusación ante juez de conocimiento.</li><li>Audiencia preparatoria: decreto de pruebas.</li><li>Juicio oral, sentido del fallo y sentencia.</li></ol>`,k:["Presunción de inocencia: la condena exige convencimiento más allá de toda duda razonable.","Preacuerdos y principio de oportunidad permiten terminaciones anticipadas."],s:["Ley 906 de 2004"],v:[["Etapas del proceso penal colombiano y audiencias","1DA5eF3KJ0o"]],q:"sistema penal acusatorio Colombia Ley 906 etapas"}
+]},
+{id:"m6",t:"Derecho procesal",d:"El proceso civil, la demanda y los mecanismos alternativos.",L:[
+ {id:"l61",t:"El proceso verbal",min:14,o:"Seguir el trámite del proceso verbal del Código General del Proceso.",b:`<ol class="steps"><li>Demanda y auto admisorio.</li><li>Notificación al demandado.</li><li>Contestación y excepciones.</li><li>Audiencia inicial (art. 372): conciliación, interrogatorios, saneamiento, fijación del litigio y decreto de pruebas.</li><li>Audiencia de instrucción y juzgamiento (art. 373): práctica de pruebas, alegatos y sentencia.</li><li>Recursos.</li></ol><p>El artículo 121 fija como regla un año para dictar sentencia de primera instancia.</p>`,k:["Principios: oralidad, concentración e inmediación."],s:["Ley 1564 de 2012, arts. 121, 372, 373"],v:[["Guía paso a paso: audiencia inicial y de instrucción y juzgamiento (arts. 372 y 373 CGP)","nAyeFFxn8Jk"]],q:"proceso verbal Código General del Proceso audiencia inicial 372"},
+ {id:"l62",t:"Estructura de la demanda",min:10,o:"Redactar una demanda con todos sus requisitos formales.",b:`<ul><li>Designación del juez.</li><li>Partes y apoderados.</li><li><b>Pretensiones</b> claras y precisas.</li><li><b>Hechos</b> numerados, uno por idea.</li><li>Fundamentos de derecho.</li><li>Pruebas.</li><li>Cuantía y competencia.</li><li>Direcciones para notificaciones.</li></ul>`,k:["Método: primero la pretensión, luego los hechos que la sostienen, al final la prueba de cada hecho."],s:["Ley 1564 de 2012, art. 82"],v:[],q:"requisitos de la demanda artículo 82 Código General del Proceso"},
+ {id:"l63",t:"Conciliación y métodos alternativos",min:8,o:"Reconocer cuándo un conflicto no debe llegar a juicio.",b:`<p>Conciliación, arbitraje, amigable composición y mediación son mecanismos alternativos de solución de conflictos. En numerosos asuntos civiles y de familia la conciliación extrajudicial es <b>requisito de procedibilidad</b> para demandar (Ley 2220 de 2022).</p>`,k:["El buen abogado evita litigios innecesarios: un acuerdo oportuno puede ser la mejor solución."],s:["Ley 2220 de 2022"],v:[["Nuevo Estatuto de Conciliación, Ley 2220 de 2022", "EOq0W4O1QUY"],["Conciliación en familia, Ley 2220 de 2022", "g_j71VYWG-4"]],q:"conciliación extrajudicial Ley 2220 de 2022 explicación"}
+]},
+{id:"m7",t:"Laboral, comercial y administrativo",d:"Trabajo, empresa, consumidor y actuación del Estado.",L:[
+ {id:"l71",t:"El contrato de trabajo",min:10,o:"Identificar los elementos esenciales del contrato de trabajo.",b:`<p>El Código Sustantivo del Trabajo (1950, reformado varias veces, la más reciente por la Ley 2466 de 2025) exige tres elementos (art. 23):</p><ul><li><b>Prestación personal</b> del servicio.</li><li><b>Subordinación</b> continuada.</li><li><b>Salario</b>.</li></ul><p>Si concurren, hay contrato de trabajo cualquiera sea su denominación: <b>primacía de la realidad</b> sobre las formas (Constitución, art. 53).</p>`,k:["Los derechos mínimos laborales son irrenunciables."],s:["Código Sustantivo del Trabajo, art. 23","Constitución, art. 53","Ley 2466 de 2025"],v:[["Elementos esenciales del contrato: Código Sustantivo del Trabajo, artículo 23","VOA3BhseIzo"],["Si se dan estos 3 elementos, su contrato es laboral y no de prestación de servicios","Dp3Rx25vaOw"],["Reforma laboral: cambios más importantes de la Ley 2466 de 2025","Ewgp7kBgeU0"]],q:"elementos del contrato de trabajo artículo 23 Código Sustantivo del Trabajo"},
+ {id:"l72",t:"Comercial y consumidor",min:10,o:"Reconocer la garantía legal y la autoridad competente.",b:`<p>El Código de Comercio (Decreto 410 de 1971) regula comerciantes, sociedades y títulos valores. El Estatuto del Consumidor (Ley 1480 de 2011) consagra la garantía legal, el derecho a información veraz y el retracto en ventas a distancia. La <b>Superintendencia de Industria y Comercio</b> ejerce funciones jurisdiccionales en estos asuntos.</p>`,k:["Productor y proveedor responden solidariamente por la garantía legal."],s:["Decreto 410 de 1971","Ley 1480 de 2011"],v:[["Deberes y obligaciones de los comerciantes en Colombia","U0gg3fIhs6k"],["Derecho del consumidor, Ley 1480 de 2011: la garantía, aspectos generales","6OgBsrgaslU"],["Telemedellín: para la garantía no se necesita factura ni empaque (Ley 1480)","xcCu4y9b5_Q"]],q:"Estatuto del Consumidor Ley 1480 garantía legal explicación"},
+ {id:"l73",t:"Derecho administrativo",min:12,o:"Conocer los medios de control ante la jurisdicción contenciosa.",b:`<p>Estudia la actuación del Estado: actos administrativos, contratación estatal (Ley 80 de 1993) y responsabilidad patrimonial (art. 90: el Estado responde por los daños antijurídicos que le sean imputables). El CPACA (Ley 1437 de 2011) regula los medios de control: nulidad, nulidad y restablecimiento del derecho, reparación directa y controversias contractuales.</p>`,k:["Reparación directa: indemnización por daños causados por el Estado."],s:["Constitución, art. 90","Ley 1437 de 2011","Ley 80 de 1993"],v:[["Reparación directa y nulidad y restablecimiento del derecho: diferencias","ZN1pDCdMRh4"],["Medios de control: reparación directa","kKnSn8zUyEc"],["Medios de control: nulidad simple","yUGQzPOo_g8"]],q:"medios de control CPACA Ley 1437 explicación"}
+]},
+{id:"m8",t:"Práctica y ética profesional",d:"Lectura de sentencias, argumentación, redacción y deontología.",L:[
+ {id:"l81",t:"Cómo leer una sentencia",min:14,o:"Extraer problema jurídico, ratio decidendi y obiter dicta.",b:`<p>La Corte Constitucional identifica sus fallos por tipo y número: <b>T</b> (tutela), <b>C</b> (constitucionalidad), <b>SU</b> (unificación). Ejemplo: T-760 de 2008.</p><ol class="steps"><li>Lea primero la parte resolutiva.</li><li>Identifique hechos relevantes y problema jurídico.</li><li>Extraiga la <b>ratio decidendi</b>: la regla indispensable para decidir, que es la que vincula.</li><li>Separe los <b>obiter dicta</b>.</li><li>Revise salvamentos y aclaraciones de voto.</li></ol>`,k:["Practique con la ficha jurisprudencial de la sección Sentencias."],s:[],v:[["Ejemplo de análisis de sentencia con formato (C-221/94)","6qtGcwxHzaw"],["Diferencia entre obiter dicta y ratio decidendi","KNDuSXwABlo"]],q:"cómo hacer una ficha jurisprudencial Colombia"},
+ {id:"l82",t:"Argumentación jurídica",min:12,o:"Construir un argumento jurídico y aplicar el test de proporcionalidad.",b:`<p>El razonamiento básico es el <b>silogismo jurídico</b>: premisa normativa, premisa fáctica probada y conclusión. La dificultad está en las premisas: interpretar la norma (gramatical, sistemática, histórica, teleológica) y probar los hechos.</p><p>Ante colisiones de principios, la Corte aplica el <b>test de proporcionalidad</b>: idoneidad, necesidad y proporcionalidad en sentido estricto.</p>`,k:["Un argumento sólido anticipa y responde la objeción contraria."],s:[],v:[["El test de razonabilidad de la Corte Constitucional de Colombia", "hgImLCrmK1g"],["¿Qué es el test de proporcionalidad? (tema general)", "uUKc1eNvYFs"]],q:"argumentación jurídica silogismo test de proporcionalidad Colombia"},
+ {id:"l83",t:"Redacción jurídica",min:8,o:"Escribir escritos claros, precisos y persuasivos.",b:`<ul><li>Una idea por párrafo y oraciones breves.</li><li>Primero la petición o conclusión; después los fundamentos.</li><li>Cite con precisión: artículo, norma y año.</li><li>Evite arcaísmos innecesarios.</li><li>Relea en voz alta antes de radicar.</li></ul>`,k:["La claridad es la forma más eficaz de persuadir a un juez."],s:[],v:[["Redacción jurídica para principiantes (tema general)", "ok74vi9V_M0"],["Webinar: lenguaje jurídico claro (tema general)", "B3pN940kGxE"]],q:"redacción jurídica clara consejos abogados"},
+ {id:"l84",t:"Ética profesional",min:8,o:"Conocer los deberes y faltas del abogado.",b:`<p>El Código Disciplinario del Abogado (Ley 1123 de 2007) consagra deberes de lealtad con el cliente, secreto profesional, honradez en el manejo de dineros y respeto a la administración de justicia. Sanciones: censura, multa, suspensión y exclusión.</p>`,k:["La reputación profesional se construye en años y puede perderse en un caso."],s:["Ley 1123 de 2007"],v:[["Ley 1123 de 2007: Código Disciplinario del Abogado explicado fácil","iaznbQC2z8U"],["Régimen de faltas, sanciones y rehabilitación en el Código Disciplinario del Abogado","UK2_rGrUBZo"]],q:"Código Disciplinario del Abogado Ley 1123 de 2007 explicación"}
+]}
+];
+
+const ARTS=[
+ [1,"Estado social de derecho","Colombia es un Estado social de derecho, república unitaria, descentralizada, democrática, participativa y pluralista, fundada en la dignidad humana, el trabajo y la solidaridad.","Clave interpretativa de toda la Constitución."],
+ [2,"Fines del Estado","Servir a la comunidad, promover la prosperidad general y garantizar la efectividad de los principios, derechos y deberes.","Las autoridades existen para proteger a las personas."],
+ [4,"Norma de normas","La Constitución prevalece sobre cualquier otra norma; ante incompatibilidad se aplica la Constitución.","Fundamento de la excepción de inconstitucionalidad."],
+ [11,"Derecho a la vida","El derecho a la vida es inviolable. No habrá pena de muerte.","Primer derecho del catálogo fundamental."],
+ [13,"Igualdad","Todas las personas nacen libres e iguales y no pueden ser discriminadas; el Estado protege especialmente a quienes están en debilidad manifiesta.","Fundamento de las acciones afirmativas."],
+ [15,"Intimidad y habeas data","Derecho a la intimidad, al buen nombre y a conocer, actualizar y rectificar la información recogida en bases de datos.","Base de la Ley 1581 de 2012."],
+ [16,"Libre desarrollo de la personalidad","Libertad de desarrollar la personalidad sin más límites que los derechos de los demás y el orden jurídico.","Uno de los derechos más invocados ante la Corte."],
+ [20,"Libertad de expresión","Libertad de expresar y difundir el pensamiento y de informar y recibir información veraz e imparcial. No habrá censura.","En tensión frecuente con el buen nombre."],
+ [23,"Derecho de petición","Toda persona puede presentar peticiones respetuosas a las autoridades y obtener pronta resolución.","Regulado por la Ley 1755 de 2015."],
+ [29,"Debido proceso","Aplica a toda actuación judicial y administrativa: juez natural, presunción de inocencia, defensa, contradicción y non bis in idem.","La prueba obtenida con su violación es nula de pleno derecho."],
+ [30,"Habeas corpus","Quien esté privado ilegalmente de la libertad puede invocarlo ante cualquier autoridad judicial, que resolverá en 36 horas.","Protección inmediata de la libertad."],
+ [44,"Derechos de los niños","Vida, salud, educación, familia, cuidado y amor, entre otros. Sus derechos prevalecen sobre los de los demás.","Interés superior del menor."],
+ [49,"Salud","La atención de la salud es un servicio público a cargo del Estado.","La Ley 1751 de 2015 la reconoce como derecho fundamental autónomo."],
+ [67,"Educación","Derecho de la persona y servicio público con función social.","Frecuente en tutelas contra instituciones educativas."],
+ [79,"Ambiente sano","Todas las personas tienen derecho a gozar de un ambiente sano.","Origen de la llamada Constitución ecológica."],
+ [83,"Buena fe","Las actuaciones de particulares y autoridades deben ceñirse a la buena fe, que se presume.","Quien alega mala fe debe probarla."],
+ [86,"Acción de tutela","Protección inmediata de derechos fundamentales; el juez decide en máximo diez días.","La gran innovación de 1991."],
+ [88,"Acciones populares y de grupo","Protegen derechos e intereses colectivos como el patrimonio, el espacio público y el ambiente.","Reguladas por la Ley 472 de 1998."],
+ [90,"Responsabilidad del Estado","El Estado responde patrimonialmente por los daños antijurídicos que le sean imputables.","Base de la reparación directa."],
+ [93,"Bloque de constitucionalidad","Los tratados de derechos humanos ratificados prevalecen en el orden interno.","Conecta la Constitución con el derecho internacional."],
+ [113,"Ramas del poder público","Legislativa, ejecutiva y judicial, más órganos autónomos, que colaboran armónicamente.","Separación de poderes."],
+ [228,"Administración de justicia","Función pública independiente en la que prevalece el derecho sustancial.","Lo sustancial sobre lo formal."],
+ [230,"Fuentes del derecho","Los jueces solo están sometidos al imperio de la ley; equidad, jurisprudencia, principios y doctrina son criterios auxiliares.","Pregunta segura en primer semestre."],
+ [241,"Corte Constitucional","Guarda la integridad y supremacía de la Constitución.","De ella provienen las sentencias C, T y SU."],
+ [250,"Fiscalía General","Ejerce la acción penal e investiga los hechos con características de delito.","Eje del sistema acusatorio."],
+ [374,"Reforma constitucional","Puede reformarse por el Congreso, una Asamblea Constituyente o el pueblo mediante referendo.","Límite: la prohibición de sustitución."]
+].map(a=>({n:a[0],t:a[1],x:a[2],w:a[3]}));
+
+const GLOS=[["Acción de tutela","Mecanismo para proteger de forma inmediata los derechos fundamentales (art. 86)."],["Acto legislativo","Reforma constitucional aprobada por el Congreso."],["Apoderado","Abogado que representa a una persona en virtud de un poder."],["Auto","Providencia del juez que resuelve asuntos de trámite, no el fondo."],["Caducidad","Extinción del derecho a demandar por no ejercerlo en el plazo legal."],["Capacidad","Aptitud para ser titular de derechos (goce) y ejercerlos por sí mismo (ejercicio)."],["Carencia actual de objeto","En tutela, cuando ya no hay nada que ordenar: hecho superado o daño consumado."],["Casación","Recurso extraordinario ante la Corte Suprema por errores de derecho."],["Competencia","Porción de jurisdicción que la ley asigna a un juez por materia, cuantía, territorio o función."],["Conciliación","Mecanismo en que un tercero facilita un acuerdo con efectos de cosa juzgada."],["Cosa juzgada","Lo decidido en sentencia firme no puede volver a discutirse entre las mismas partes."],["Culpa","Falta de diligencia o cuidado; el Código Civil la gradúa en grave, leve y levísima."],["Demanda","Escrito que inicia el proceso y contiene las pretensiones."],["Desacato","Incumplimiento de una orden de tutela, sancionable con arresto y multa."],["Doctrina","Obra de los juristas y académicos sobre el derecho."],["Dolo","Intención positiva de causar daño; en penal, conocer y querer la conducta típica."],["Ejecutoria","Firmeza de una decisión judicial."],["Excepción","Defensa del demandado frente a las pretensiones."],["Exequible","Declarado conforme a la Constitución."],["Imputación","Comunicación formal de la Fiscalía, ante juez, de que una persona es investigada."],["Inexequible","Declarado contrario a la Constitución; sale del ordenamiento."],["Jurisdicción","Función estatal de administrar justicia; también cada rama especializada."],["Jurisprudencia","Conjunto de decisiones judiciales, especialmente de las altas cortes."],["Litisconsorcio","Pluralidad de demandantes o demandados en un mismo proceso."],["Medida cautelar","Orden provisional para asegurar el resultado del proceso, como el embargo."],["Medida de aseguramiento","Restricción provisional de la libertad u otras medidas en el proceso penal."],["Notificación","Acto de dar a conocer una providencia a las partes."],["Nulidad","Sanción que priva de efectos a un acto viciado."],["Persona jurídica","Ente capaz de ejercer derechos y contraer obligaciones, distinto de sus miembros."],["Precedente","Decisión anterior que debe seguirse en casos análogos."],["Preacuerdo","Negociación entre Fiscalía y acusado con beneficios a cambio de aceptar cargos."],["Prescripción","Adquisición de derechos o extinción de acciones por el paso del tiempo."],["Pretensión","Lo que el demandante pide al juez."],["Recurso de apelación","Medio para que el superior revise la decisión de primera instancia."],["Recurso de reposición","Medio para que el mismo juez revise su decisión."],["Subsidiariedad","Regla de la tutela: procede si no hay otro medio judicial eficaz."],["Términos","Plazos legales, por regla general en días hábiles."]];
+const LAT=[["In dubio pro reo","En caso de duda, a favor del procesado."],["Non bis in idem","Nadie puede ser juzgado dos veces por el mismo hecho."],["Pacta sunt servanda","Los contratos deben cumplirse."],["Res iudicata","Cosa juzgada."],["Habeas corpus","Garantía contra la detención ilegal."],["Erga omnes","Con efectos frente a todos."],["Inter partes","Con efectos solo entre las partes."],["Ratio decidendi","Razón indispensable de la decisión; lo que vincula."],["Obiter dictum","Lo dicho de paso, sin fuerza vinculante."],["Iura novit curia","El juez conoce el derecho."],["Nullum crimen, nulla poena sine lege","No hay delito ni pena sin ley previa."],["Onus probandi","Carga de la prueba."],["A quo","Juez de primera instancia cuya decisión se recurre."],["Ad quem","Juez superior que resuelve el recurso."],["De facto","De hecho."],["De iure","De derecho."],["Ultra petita","Conceder más de lo pedido."],["Extra petita","Conceder algo distinto de lo pedido."],["Prima facie","A primera vista."],["Sui generis","Único en su especie."],["Lex posterior derogat priori","La ley posterior deroga la anterior."],["Lex specialis derogat generali","La ley especial prevalece sobre la general."],["Dura lex, sed lex","La ley es dura, pero es la ley."],["Mutatis mutandis","Cambiando lo que haya que cambiar."],["Ipso iure","De pleno derecho."],["Stare decisis","Respetar lo decidido: el precedente."],["Bona fides","Buena fe."]];
+
+/* [pregunta, opciones, correcta, explicación, módulo] */
+const QUIZ=[
+ ["¿Qué artículo declara que la Constitución es norma de normas?",["Art. 1","Art. 4","Art. 86","Art. 230"],1,"Ante incompatibilidad entre la Constitución y otra norma, se aplica la Constitución.","m1"],
+ ["Según el artículo 230, la jurisprudencia y la doctrina son:",["Fuentes principales","Criterios auxiliares","Normas obligatorias","Leyes estatutarias"],1,"Aunque la Corte ha reconocido fuerza vinculante al precedente de las altas cortes.","m1"],
+ ["El bloque de constitucionalidad se fundamenta principalmente en el:",["Art. 4","Art. 93","Art. 86","Art. 241"],1,"Los tratados de derechos humanos ratificados prevalecen en el orden interno.","m1"],
+ ["Si una ley especial y una general regulan lo mismo, por regla general prevalece:",["La general","La especial","La más antigua","La que elija el juez"],1,"Lex specialis derogat generali.","m1"],
+ ["¿En qué año se expidió la Constitución vigente?",["1886","1991","2001","1957"],1,"Proclamada el 4 de julio de 1991 por la Asamblea Nacional Constituyente.","m2"],
+ ["Plazo máximo para decidir una acción de tutela:",["10 días","30 días","15 días hábiles","Un año"],0,"Artículo 86 de la Constitución.","m2"],
+ ["Plazo general para responder un derecho de petición:",["5 días","15 días hábiles","30 días calendario","3 meses"],1,"Ley 1755 de 2015. Documentos e información: 10 días; consultas: 30 días.","m2"],
+ ["¿En cuánto tiempo se resuelve un habeas corpus?",["24 horas","36 horas","10 días","48 horas"],1,"Artículo 30 de la Constitución.","m2"],
+ ["Para proteger el ambiente sano como derecho colectivo procede la:",["Acción popular","Acción de cumplimiento","Casación","Reposición"],0,"Artículo 88 y Ley 472 de 1998.","m2"],
+ ["¿Qué tribunal guarda la integridad y supremacía de la Constitución?",["Corte Suprema","Consejo de Estado","Corte Constitucional","Procuraduría"],2,"Artículo 241.","m3"],
+ ["Máximo tribunal de la jurisdicción ordinaria:",["Corte Constitucional","Corte Suprema de Justicia","Consejo de Estado","Fiscalía General"],1,"Artículo 234.","m3"],
+ ["Diferencia entre auto y sentencia:",["El auto lo dicta un tribunal","El auto resuelve el trámite; la sentencia decide el fondo","Son equivalentes","La sentencia no admite recursos"],1,"Autos interlocutorios y de sustanciación ordenan el proceso.","m3"],
+ ["Si la Corte declara una norma “inexequible”:",["Queda suspendida un año","Sale del ordenamiento por contrariar la Constitución","Debe votarse de nuevo","Solo se aplica entre partes"],1,"Su opuesto es exequible.","m3"],
+ ["“Erga omnes” significa:",["Entre las partes","Frente a todos","A primera vista","De pleno derecho"],1,"Las sentencias de constitucionalidad producen efectos erga omnes.","m3"],
+ ["¿Cuál NO es requisito de validez del artículo 1502?",["Capacidad","Objeto lícito","Escritura pública","Consentimiento sin vicios"],2,"Los requisitos generales son capacidad, consentimiento sin vicios, objeto lícito y causa lícita.","m4"],
+ ["Según el artículo 1602, el contrato legalmente celebrado es:",["Una recomendación","Ley para los contratantes","Revocable por cualquiera","Válido solo si es escrito"],1,"Solo se invalida por consentimiento mutuo o causas legales.","m4"],
+ ["Un contrato celebrado por un menor de 16 años sin representante adolece de:",["Nulidad absoluta","Nulidad relativa","Inexistencia","Plena validez"],1,"Es relativamente incapaz (arts. 1504 y 1741).","m4"],
+ ["Elementos de la responsabilidad civil:",["Hecho, daño y nexo causal","Denuncia, prueba y fallo","Dolo, pena y multa","Contrato, firma y testigos"],0,"Artículo 2341 y jurisprudencia.","m4"],
+ ["Para ser punible, una conducta debe ser:",["Típica, antijurídica y culpable","Grave, dolosa y probada","Denunciada y confesada","Típica y peligrosa"],0,"Artículo 9 de la Ley 599 de 2000.","m5"],
+ ["En el sistema acusatorio, ¿quién formula la imputación?",["El juez de conocimiento","La víctima","La Fiscalía","La Procuraduría"],2,"Ante el juez de control de garantías.","m5"],
+ ["“Non bis in idem” significa:",["En la duda, a favor del reo","Nadie puede ser juzgado dos veces por el mismo hecho","Los pactos deben cumplirse","El juez conoce el derecho"],1,"Garantía del debido proceso (art. 29).","m5"],
+ ["La legítima defensa exige, entre otros:",["Venganza posterior","Agresión actual o inminente e injusta y defensa proporcionada","Autorización policial","Que el agresor sea menor"],1,"Artículo 32, numeral 6, del Código Penal.","m5"],
+ ["Ley del Código General del Proceso:",["Ley 1564 de 2012","Ley 1437 de 2011","Ley 1098 de 2006","Ley 2113 de 2021"],0,"Regula procesos civiles, de familia y comerciales.","m6"],
+ ["Plazo general para la sentencia de primera instancia según el art. 121 CGP:",["Seis meses","Un año","Dos años","No hay plazo"],1,"Contado desde la notificación del auto admisorio al demandado.","m6"],
+ ["La conciliación extrajudicial como requisito de procedibilidad significa que:",["Reemplaza al juez","Debe intentarse antes de demandar en ciertos asuntos","Es siempre voluntaria","Solo aplica en penal"],1,"Ley 2220 de 2022.","m6"],
+ ["La pretensión de una demanda es:",["La prueba principal","Lo que se pide al juez","El fundamento de derecho","La cuantía"],1,"Debe expresarse con precisión y claridad.","m6"],
+ ["Elementos del contrato de trabajo (art. 23 CST):",["Horario, oficina y uniforme","Prestación personal, subordinación y salario","Contrato escrito y afiliación","Salario mínimo y prima"],1,"Si concurren, hay contrato de trabajo.","m7"],
+ ["El principio de primacía de la realidad está en el artículo:",["53","90","23","113"],0,"Prevalece la realidad sobre las formas en las relaciones laborales.","m7"],
+ ["¿Quién responde por los daños antijurídicos imputables al Estado?",["El funcionario siempre","El Estado (art. 90)","Nadie","La Procuraduría"],1,"Luego puede repetir contra el funcionario por dolo o culpa grave.","m7"],
+ ["Autoridad con funciones jurisdiccionales en protección al consumidor:",["Superintendencia de Industria y Comercio","Contraloría","Registraduría","Consejo de Estado"],0,"Ley 1480 de 2011.","m7"],
+ ["Ley que contiene el Código Disciplinario del Abogado:",["Ley 1123 de 2007","Ley 599 de 2000","Ley 906 de 2004","Ley 80 de 1993"],0,"Fija deberes, faltas y sanciones.","m8"],
+ ["La ratio decidendi es:",["Un comentario de paso","La razón indispensable de la decisión","El salvamento de voto","La parte resolutiva"],1,"Es la regla que vincula como precedente.","m8"],
+ ["Una sentencia identificada con la letra T corresponde a:",["Tutela","Tribunal","Tratado","Tributario"],0,"C: constitucionalidad; SU: unificación.","m8"],
+ ["Pasos del test de proporcionalidad:",["Idoneidad, necesidad y proporcionalidad estricta","Hecho, daño y nexo","Tipicidad, antijuridicidad y culpabilidad","Demanda, contestación y fallo"],0,"Se usa ante colisiones de principios.","m8"]
+];
+
+const CASOS=[
+ {t:"La EPS niega un medicamento",a:"Constitucional",h:"Sofía, de 15 años, padece una enfermedad crónica. Su médico tratante le ordenó un medicamento, pero la EPS lo niega por “falta de autorización”. Su familia no puede costearlo.",q:"¿Qué acción procede y qué derechos están comprometidos?",p:["Derechos: salud (art. 49; Ley 1751 de 2015), vida digna y prevalencia de los derechos de los niños (art. 44).","Subsidiariedad: ante una enfermedad crónica en una menor, la espera puede causar un perjuicio irremediable.","Legitimación pasiva: las EPS prestan un servicio público; la tutela procede contra ellas."],r:"Acción de tutela contra la EPS. La Corte Constitucional ha reiterado (T-760 de 2008, entre otras) que si el médico tratante ordena un servicio y el paciente no puede pagarlo, la EPS no puede negarlo por barreras administrativas. El juez decide en diez días.",v:["El derecho a la salud en Colombia y su protección mediante la acción de tutela","CINsmaXomZ4"]},
+ {t:"El celular defectuoso",a:"Consumidor",h:"Mateo compró un celular nuevo. A los ocho días dejó de encender. La tienda afirma que el problema es de la marca.",q:"¿Tiene razón la tienda?",p:["Norma aplicable: Estatuto del Consumidor, Ley 1480 de 2011.","¿Quién responde por la garantía legal?","¿Ante qué autoridad se reclama si se niega?"],r:"No. Productor y proveedor responden solidariamente por la garantía legal. Mateo debe reclamar por escrito a la tienda; si la niega, puede acudir a la Superintendencia de Industria y Comercio.",v:["Derecho del consumidor, Ley 1480 de 2011: la garantía","6OgBsrgaslU"]},
+ {t:"Contrato celebrado a los 16 años",a:"Civil",h:"Valentina, de 16 años, firmó sin autorización de sus padres un contrato de compra a crédito de una moto.",q:"¿Es válido el contrato?",p:["Capacidad: a los 16 años es relativamente incapaz.","El artículo 1502 exige capacidad para obligarse.","¿Qué nulidad corresponde a los actos de los relativamente incapaces?"],r:"Está viciado de nulidad relativa (arts. 1502, 1504 y 1741 del Código Civil). Puede declararse a petición de Valentina o sus representantes, o sanearse por ratificación.",v:["La capacidad legal de las personas en Colombia","ohmb7kRkZP4"]},
+ {t:"La universidad no responde",a:"Administrativo",h:"Daniel radicó una petición ante su universidad pública solicitando copia de sus calificaciones. Pasaron 25 días hábiles sin respuesta.",q:"¿Qué derecho se vulnera y qué puede hacer?",p:["Plazo para peticiones de documentos: Ley 1755 de 2015.","El derecho de petición es fundamental (art. 23).","¿Qué mecanismo garantiza una respuesta de fondo?"],r:"La universidad debía responder en 10 días hábiles. Se vulneró el derecho fundamental de petición; procede la acción de tutela para que se ordene una respuesta de fondo.",v:["Procuraduría: guía completa de la Ley 1755 de 2015","TV2ORZn7Yhw"]},
+ {t:"Agresión a la salida de un evento",a:"Penal",h:"Andrés, de 19 años, es atacado con un cuchillo. Empuja al agresor, que cae y se lesiona. Andrés no continúa la agresión y llama a la policía.",q:"¿Responde penalmente Andrés?",p:["Recuerde las categorías del artículo 9.","Revise las causales del artículo 32 del Código Penal.","Evalúe agresión actual e injusta, necesidad y proporcionalidad."],r:"En principio no. Hubo agresión actual e injusta y una defensa necesaria y proporcionada: se configura la legítima defensa (art. 32, num. 6). Si hubiera continuado golpeándolo sin peligro, habría exceso."}
+];
+
+const CC="https://www.corteconstitucional.gov.co/relatoria/";
+const SENT=[
+ ["T-406 de 1992","Corte Constitucional","Fija el alcance del Estado social de derecho y la protección judicial de los derechos fundamentales.",CC+"1992/T-406-92.htm"],
+ ["C-221 de 1994","Corte Constitucional","Despenaliza el porte de la dosis personal con base en el libre desarrollo de la personalidad.",CC+"1994/C-221-94.htm"],
+ ["C-239 de 1997","Corte Constitucional","Reconoce el derecho a morir dignamente en el homicidio por piedad con consentimiento del paciente terminal.",CC+"1997/C-239-97.htm"],
+ ["C-551 de 2003","Corte Constitucional","Formula la doctrina de la sustitución de la Constitución.",CC+"2003/C-551-03.htm"],
+ ["T-025 de 2004","Corte Constitucional","Declara el estado de cosas inconstitucional frente a la población desplazada.",CC+"2004/T-025-04.htm"],
+ ["C-355 de 2006","Corte Constitucional","Permite la interrupción voluntaria del embarazo en tres causales.",CC+"2006/C-355-06.htm"],
+ ["T-760 de 2008","Corte Constitucional","Reconoce la salud como derecho fundamental y ordena correcciones estructurales al sistema.",CC+"2008/T-760-08.htm"],
+ ["C-141 de 2010","Corte Constitucional","Declara inexequible la ley que convocaba un referendo para una segunda reelección presidencial.",CC+"2010/C-141-10.htm"],
+ ["C-577 de 2011","Corte Constitucional","Reconoce que las parejas del mismo sexo conforman familia.",CC+"2011/C-577-11.htm"],
+ ["SU-214 de 2016","Corte Constitucional","Garantiza el matrimonio civil entre parejas del mismo sexo.",CC+"2016/SU214-16.htm"],
+ ["T-622 de 2016","Corte Constitucional","Reconoce al río Atrato como sujeto de derechos.",CC+"2016/T-622-16.htm"],
+ ["STC4360 de 2018","Corte Suprema de Justicia","Reconoce a la Amazonía colombiana como sujeto de derechos y protege a las generaciones futuras.","https://cortesuprema.gov.co/"],
+ ["C-055 de 2022","Corte Constitucional","Despenaliza el aborto hasta la semana 24; después rigen las tres causales.",CC+"2022/C-055-22.htm"]
+];
+
+const PLAN=["Leer el Preámbulo y los artículos 1 a 41 de la Constitución. Completar el módulo Introducción al derecho.","Leer el Título V de la Constitución (organización del Estado) y completar Constitución y Estado.","Dominar 20 términos del glosario y presentar la primera evaluación general.","Leer completa la T-760 de 2008 y elaborar la primera ficha jurisprudencial.","Dominar las 27 expresiones de latín jurídico.","Asistir a una audiencia pública en un juzgado penal y escribir una relatoría de una página.","Redactar y radicar un derecho de petición real ante el colegio o la alcaldía.","Completar Derecho civil y analizar un contrato real del hogar: arriendo, telefonía o servicios.","Leer las normas rectoras del Código Penal (arts. 1 a 13) y resolver los casos prácticos.","Oratoria: grabar un alegato de 3 minutos a favor de una postura y otro en contra.","Entrevistar a un abogado o a un estudiante de últimos semestres sobre su ejercicio.","Superar el 80 % en la evaluación general y elaborar dos fichas jurisprudenciales más."];
+
+const RES=[["Constitución Política de 1991","http://www.secretariasenado.gov.co/senado/basedoc/constitucion_politica_1991.html","Secretaría del Senado: texto actualizado con notas de vigencia."],["Relatoría de la Corte Constitucional","https://www.corteconstitucional.gov.co/relatoria/","Consulta de sentencias T, C y SU."],["SUIN-Juriscol","https://www.suin-juriscol.gov.co/","Sistema oficial del Ministerio de Justicia sobre normas y vigencia."],["Gestor normativo de Función Pública","https://www.funcionpublica.gov.co/eva/gestornormativo/","Normas con concordancias y jurisprudencia."],["Rama Judicial","https://www.ramajudicial.gov.co/","Consulta de procesos y despachos."],["Consejo de Estado","https://www.consejodeestado.gov.co/","Jurisprudencia contencioso administrativa."],["Corte Suprema de Justicia","https://cortesuprema.gov.co/","Jurisprudencia civil, laboral y penal."],["ICFES","https://www.icfes.gov.co/","Saber 11 y Saber Pro."],["Corte Constitucional en YouTube","https://www.youtube.com/@Cconstitucional","Canal institucional: audiencias públicas y piezas pedagógicas."]];
+const BOOKS=[["Introducción al derecho","Marco Gerardo Monroy Cabra","Texto clásico de primer semestre."],["El derecho de los jueces","Diego López Medina","Precedente judicial y líneas jurisprudenciales."],["El derecho de los derechos","Carlos Bernal Pulido","Derechos fundamentales y proporcionalidad."],["Régimen general de las obligaciones","Guillermo Ospina Fernández","Referencia obligada en derecho civil."],["Matar a un ruiseñor","Harper Lee","Literatura sobre justicia y defensa."],["Doce hombres en pugna (1957)","Sidney Lumet","La duda razonable en una sala de jurado."]];
+
+/* ================= ESTADO ================= */
+const KEY="isa-derecho-v1";
+let S={name:"Isabella",read:[],arts:[],known:[],best:0,tries:0,plan:[],fichas:[],mods:{}};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+S.mods=S.mods||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=s=>document.querySelector(s);
+const V=$("#view");
+let tt;const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),1800)};
+const ALL=MODS.flatMap((m,mi)=>m.L.map((l,li)=>({...l,m,mi,li})));
+const CARDS=[...LAT.map(x=>({t:x[0],d:x[1],k:"lat"})),...GLOS.map(x=>({t:x[0],d:x[1],k:"glo"}))];
+const tog=(a,id)=>{const i=a.indexOf(id);i<0?a.push(id):a.splice(i,1);save()};
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const now=new Date();const dayN=Math.floor(new Date(now.getFullYear(),now.getMonth(),now.getDate())/864e5);
+const overall=()=>Math.round(100*(S.read.length/ALL.length*.4+S.arts.length/ARTS.length*.2+S.plan.length/PLAN.length*.2+Math.min(S.best,10)/10*.2));
+const ring=(p,sz,sw,col,track)=>{const r=(sz-sw)/2,c=2*Math.PI*r;return `<circle cx="${sz/2}" cy="${sz/2}" r="${r}" style="stroke:${track};stroke-width:${sw}"/><circle cx="${sz/2}" cy="${sz/2}" r="${r}" style="stroke:${col};stroke-width:${sw};stroke-linecap:round" stroke-dasharray="${c*p/100} ${c}" transform="rotate(-90 ${sz/2} ${sz/2})"/>`};
+const play=`<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#fff"/><path d="M10.5 8.2v9.6l7.6-4.8z" fill="#5a0c1b"/></svg>`;
+const vid=(t,href,sub)=>`<a class="vid" href="${href}" target="_blank" rel="noopener"><span class="th">${play}</span><span><b>${t}</b><small>${sub||"YouTube · se abre en otra pestaña"}</small></span></a>`;
+
+/* ================= NAVEGACIÓN ================= */
+const IC={
+ home:'<path d="M3 10.5 12 4l9 6.5V20h-6v-6H9v6H3z"/>',book:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>',
+ scale:'<path d="M12 4v16M6 20h12M4 9l3-5 3 5a3 3 0 0 1-6 0zM14 9l3-5 3 5a3 3 0 0 1-6 0zM7 4h10"/>',doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+ case:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/>',cards:'<rect x="4" y="6" width="13" height="15" rx="2"/><path d="M8 3h10a2 2 0 0 1 2 2v12"/>',
+ check:'<path d="M4 12l5 5L20 6"/>',route:'<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a4 4 0 0 0 0-8h-4a4 4 0 0 1 0-8h6"/>',
+ cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',abc:'<path d="M4 18 8 6l4 12M5.5 14h5M14 6h4a2.5 2.5 0 0 1 0 5h-4zM14 11h4.5a2.5 2.5 0 0 1 0 5H14z"/>',link:'<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>'
+};
+const NAV=[["Mi escritorio",[["inicio","Inicio","home"]]],["Formación",[["programa","Programa académico","book"],["constitucion","Constitución","scale"],["sentencias","Sentencias","doc"],["casos","Casos prácticos","case"]]],["Práctica",[["tarjetas","Tarjetas de estudio","cards"],["evaluacion","Evaluaciones","check"]]],["Carrera",[["ruta","La carrera","route"],["plan","Plan de 12 semanas","cal"]]],["Biblioteca",[["glosario","Glosario","abc"],["recursos","Recursos y fuentes","link"]]]];
+$("#nav").innerHTML=NAV.map(g=>`<div class="grp">${g[0]}</div>`+g[1].map(i=>`<a href="#${i[0]}" data-r="${i[0]}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[i[2]]}</svg>${i[1]}</a>`).join("")).join("");
+
+function sideMe(){
+ const n=(S.name||"").trim()||"Isabella";
+ document.querySelectorAll(".bn").forEach(e=>e.textContent=`${n} · Derecho`);
+ if(document.activeElement!==$("#nameIn"))$("#nameIn").value=n;
+ const p=overall();$("#meRing").innerHTML=ring(p,44,5,"#c9a227","#ffffff30");$("#meTxt").textContent=`Progreso general ${p} %`;
+}
+$("#nameIn").addEventListener("input",e=>{S.name=e.target.value;save();sideMe()});
+const side=$("#side"),scrim=$("#scrim");
+const drawer=o=>{side.classList.toggle("open",o);scrim.classList.toggle("on",o);$("#menuBtn").setAttribute("aria-expanded",o)};
+$("#menuBtn").onclick=()=>drawer(!side.classList.contains("open"));scrim.onclick=()=>drawer(false);
+
+const head=(crumb,t,lead)=>`<div class="crumb">${crumb}</div><h1>${t}</h1>${lead?`<p class="lead">${lead}</p>`:""}`;
+const modStat=m=>{const r=m.L.filter(l=>S.read.includes(l.id)).length;return {r,n:m.L.length,p:pct(r,m.L.length)}};
+
+/* ================= VISTAS ================= */
+const views={
+inicio(){
+ const next=ALL.find(l=>!S.read.includes(l.id));const wk=PLAN.findIndex((_,i)=>!S.plan.includes(i));
+ const art=ARTS[dayN%ARTS.length],lat=LAT[dayN%LAT.length],p=overall();
+ const n=(S.name||"").trim()||"Isabella";
+ return `<section class="welcome"><h1>Bienvenida, ${esc(n)}</h1><p>Tu preparación para ingresar a la Facultad de Derecho. Este es el recorrido completo hasta la tarjeta profesional; el punto dorado marca dónde estás hoy.</p>
+ <ol class="route">${ROUTE.map((r,i)=>`<li class="${i===0?"now":""}"><span class="dot"></span><b>${r[0]}</b>${r[1]}</li>`).join("")}</ol></section>
+ <div class="grid g4" style="margin-top:20px">
+  <div class="card kpi"><svg class="ring" width="64" height="64" viewBox="0 0 64 64">${ring(p,64,7,"var(--gold)","var(--line)")}</svg><div><div class="v">${p} %</div><div class="l">Progreso general</div></div></div>
+  <div class="card kpi"><div><div class="v">${S.read.length}<span class="mut" style="font-size:18px"> / ${ALL.length}</span></div><div class="l">Lecciones completadas</div></div></div>
+  <div class="card kpi"><div><div class="v">${S.arts.length}<span class="mut" style="font-size:18px"> / ${ARTS.length}</span></div><div class="l">Artículos constitucionales</div></div></div>
+  <div class="card kpi"><div><div class="v">${S.best}<span class="mut" style="font-size:18px"> / 10</span></div><div class="l">Mejor evaluación general</div></div></div>
+ </div>
+ <div class="grid g2" style="margin-top:20px;align-items:start">
+  <div class="card">${next?`<div class="row between"><h2 style="margin:0">Continuar aprendiendo</h2><span class="chip">${next.min} min</span></div>
+   <p class="mut sm" style="margin-top:6px">Módulo ${next.mi+1} · ${next.m.t}</p><h3 style="font-size:22px;font-family:'Libre Caslon Text',serif;font-weight:400">${next.t}</h3><p>${next.o}</p>
+   ${next.v[0]?`<div class="vids">${vid(next.v[0][0],YT(next.v[0][1]))}</div>`:""}
+   <a class="btn" href="#${next.id}">Abrir lección</a>`:`<h2>Programa completado</h2><p>Consolida lo aprendido con las evaluaciones por módulo y los casos prácticos.</p><a class="btn" href="#evaluacion">Ir a evaluaciones</a>`}</div>
+  <div class="grid" style="gap:20px">
+   ${wk>=0?`<div class="card"><div class="row between"><h3 style="margin:0">Meta de la semana ${wk+1}</h3><a class="sm" href="#plan">Ver plan</a></div><p style="margin:10px 0 0">${PLAN[wk]}</p></div>`:""}
+   <div class="card"><div class="row" style="gap:16px;align-items:flex-start"><div class="artn">${art.n}</div><div><h3 style="margin-bottom:4px">Artículo del día: ${art.t}</h3><p class="sm" style="margin:0">${art.x}</p></div></div></div>
+   <div class="card"><h3 style="margin-bottom:4px">Latín jurídico: <i>${lat[0]}</i></h3><p class="sm" style="margin:0">${lat[1]}</p></div>
+  </div>
+ </div>
+ <div class="row between" style="margin:34px 0 14px"><h2 style="margin:0">Programa académico</h2><a href="#programa" class="sm">Ver todo</a></div>
+ ${modGrid()}`;
+},
+programa(){return head("Formación","Programa académico","Ocho módulos que cubren los contenidos de los primeros semestres de Derecho en Colombia. Cada lección incluye objetivo, desarrollo, puntos clave, normas citadas y videos de apoyo.")+modGrid()},
+constitucion(){return head("Formación · Constitución","La Constitución en 26 artículos","Los artículos que más citará durante la carrera, con su sentido y su importancia práctica.")+`<div class="row" style="margin:18px 0"><input id="artQ" placeholder="Buscar por número o tema: tutela, igualdad, 93" aria-label="Buscar artículo" style="max-width:460px;flex:1 1 260px"><a class="btn sec" href="${RES[0][1]}" target="_blank" rel="noopener">Texto oficial</a><a class="btn sec" href="${YS("Constitución Política de Colombia 1991 explicación")}" target="_blank" rel="noopener">Videos</a></div><div class="list" id="artList"></div>`},
+sentencias(){return head("Formación · Jurisprudencia","Sentencias hito","Decisiones que transformaron el derecho colombiano. Léalas en la relatoría oficial y elabore su ficha jurisprudencial.")+`<div class="grid g2" style="margin-top:20px;align-items:start"><div class="card" style="padding:8px 20px"><div class="scroll"><table class="tbl stack"><thead><tr><th>Sentencia</th><th>Decisión</th></tr></thead><tbody>${SENT.map(s=>`<tr><td style="white-space:nowrap"><a href="${s[3]}" target="_blank" rel="noopener"><b>${s[0]}</b></a><br><span class="mut sm">${s[1]}</span></td><td>${s[2]}</td></tr>`).join("")}</tbody></table></div></div>
+ <div><div class="card"><h2>Ficha jurisprudencial</h2><p class="mut sm">Formato estándar de análisis exigido en la universidad.</p>
+ <div class="vids" style="grid-template-columns:minmax(0,1fr)">${vid("Ejemplo de análisis de sentencia con formato (C-221/94)",YT("6qtGcwxHzaw"))}</div>
+ <form id="fForm"><label for="fN">Sentencia</label><input id="fN" required placeholder="T-760 de 2008"><label for="fM">Magistrado ponente</label><input id="fM"><label for="fH">Hechos relevantes</label><textarea id="fH"></textarea><label for="fP">Problema jurídico</label><textarea id="fP"></textarea><label for="fD">Decisión</label><textarea id="fD"></textarea><label for="fR">Ratio decidendi</label><textarea id="fR"></textarea><label for="fO">Obiter dicta y salvamentos</label><textarea id="fO"></textarea>
+ <div class="row" style="margin-top:16px"><button class="btn" type="submit">Guardar ficha</button><button class="btn sec" type="reset">Limpiar</button></div></form></div>
+ <h3 style="margin-top:24px">Mis fichas</h3><div class="list" id="fList"></div></div></div>`},
+casos(){return head("Formación · Casos","Casos prácticos","Lea los hechos, formule su respuesta y consulte las pistas una a una antes de ver la solución.")+`<div class="list" style="margin-top:20px">${CASOS.map((c,i)=>`<details class="item" ${i===0?"open":""}><summary><span>${c.t} <span class="chip n" style="margin-left:6px">${c.a}</span></span></summary><p><b>Hechos.</b> ${c.h}</p><p><b>Pregunta.</b> ${c.q}</p><ol class="steps" id="hint${i}"></ol><div class="row" style="margin-bottom:16px"><button class="btn sec" data-hint="${i}">Ver pista</button><button class="btn" data-sol="${i}">Ver solución</button></div><div class="key hide" id="sol${i}"><h3>Solución</h3><p style="margin:0">${c.r}</p>${c.v?`<div class="vids">${vid(c.v[0],YT(c.v[1]))}</div>`:""}</div></details>`).join("")}</div>`},
+tarjetas(){return head("Práctica","Tarjetas de estudio","Repaso activo de latín jurídico y terminología. Pulse la tarjeta para ver la respuesta; use las flechas del teclado para avanzar.")+`<div style="max-width:720px;margin-top:20px"><div class="row between" style="margin-bottom:14px"><select id="deck" aria-label="Mazo" style="width:auto"><option value="all">Todas las tarjetas</option><option value="lat">Latín jurídico</option><option value="glo">Terminología</option><option value="pend">Pendientes por dominar</option></select><span class="mut sm" id="deckInfo"></span></div><button class="fc" id="fc" aria-live="polite"></button><div class="row" style="justify-content:center;margin-top:18px"><button class="btn sec" id="cPrev">Anterior</button><button class="btn sec" id="cAgain">Repasar luego</button><button class="btn" id="cKnow">La domino</button></div></div>`},
+evaluacion(){return head("Práctica","Evaluaciones","Evaluación general de 10 preguntas aleatorias o evaluación específica por módulo. Cada respuesta incluye su fundamento normativo.")+`<div class="grid g2" style="margin-top:20px;align-items:start"><div class="card" id="quiz"></div><div class="card"><h3>Por módulo</h3><div class="list" style="gap:0">${MODS.map((m,i)=>{const sc=S.mods[m.id],n=QUIZ.filter(q=>q[4]===m.id).length;return `<div class="row between" style="padding:12px 0;border-bottom:1px solid var(--line)"><span><b class="sm">${i+1}. ${m.t}</b><br><span class="mut sm">${n} preguntas${sc!==undefined?` · mejor: ${sc}/${n}`:""}</span></span><button class="btn sec" data-eval="${m.id}" style="min-height:40px;padding:6px 14px">Evaluar</button></div>`}).join("")}</div></div></div>`},
+ruta(){return head("Carrera","La carrera de Derecho en Colombia","Diez semestres en la mayoría de universidades. El título es de abogado y el ejercicio profesional exige la tarjeta profesional.")+`<div class="grid g2" style="margin-top:22px;align-items:start"><div class="card"><ol class="steps">${RUTA_INFO.map(r=>`<li><h3>${r[0]}</h3><p class="sm">${r[1]}</p></li>`).join("")}</ol></div>
+ <div class="grid" style="gap:20px"><div class="card"><h3>Criterios para elegir universidad</h3><ul class="sm" style="padding-left:1.2em;margin:0"><li>Acreditación de alta calidad del programa (CNA).</li><li>Resultados de sus egresados en Saber Pro.</li><li>Consultorio jurídico y centro de conciliación.</li><li>Semilleros, concursos de litigio y moot courts.</li><li>Intercambios y doble titulación.</li><li>Becas y apoyo financiero.</li></ul></div>
+ <div class="card"><h3>Campos de ejercicio</h3><ul class="sm" style="padding-left:1.2em;margin:0"><li>Litigio civil, penal, laboral, familia y administrativo.</li><li>Rama Judicial: juez, magistrada, sustanciadora.</li><li>Fiscalía, Procuraduría, Defensoría, Contraloría.</li><li>Firmas de abogados y áreas legales de empresas.</li><li>Organismos internacionales y derechos humanos.</li><li>Academia, notariado y registro.</li></ul></div>
+ <div class="card"><h3>Videos</h3><div class="vids" style="grid-template-columns:minmax(0,1fr)">${vid("Qué es estudiar Derecho en Colombia",YS("estudiar derecho en Colombia qué esperar primer semestre"),"Búsqueda en YouTube")}${vid("Consultorio jurídico: cómo funciona",YS("consultorio jurídico universidad Colombia estudiantes derecho"),"Búsqueda en YouTube")}</div></div></div></div>`},
+plan(){return head("Carrera","Plan de 12 semanas","Un objetivo semanal de unas cuatro horas. Al completarlo llegará a primer semestre sabiendo leer normas y sentencias, con vocabulario técnico y su primer escrito real.")+`<div class="card" style="margin-top:20px;max-width:900px;padding-block:6px">${PLAN.map((p,i)=>`<label class="check ${S.plan.includes(i)?"on":""}" ${i===PLAN.length-1?'style="border:0"':""}><input type="checkbox" data-pl="${i}" ${S.plan.includes(i)?"checked":""}><span class="wk">Semana ${i+1}</span><span class="tx">${p}</span></label>`).join("")}</div>`},
+glosario(){return head("Biblioteca","Glosario jurídico",`${GLOS.length} términos y ${LAT.length} expresiones latinas de uso diario en la facultad.`)+`<div class="row" style="margin:18px 0"><input id="gQ" placeholder="Buscar término" aria-label="Buscar término" style="max-width:420px;flex:1 1 240px"><select id="gK" aria-label="Tipo" style="width:auto"><option value="all">Todo</option><option value="glo">Terminología</option><option value="lat">Latín</option></select></div><div class="card" style="padding:6px 20px"><div class="scroll"><table class="tbl stack"><thead><tr><th>Término</th><th>Definición</th></tr></thead><tbody id="gList"></tbody></table></div></div>`},
+recursos(){return head("Biblioteca","Recursos y fuentes oficiales","Consulte siempre la norma vigente en fuentes oficiales.")+`<div class="grid g2" style="margin-top:20px;align-items:start"><div class="card"><h3>Normas, jurisprudencia y canales</h3><div class="list" style="gap:0">${RES.map(r=>`<div style="padding:12px 0;border-bottom:1px solid var(--line)"><a href="${r[1]}" target="_blank" rel="noopener"><b>${r[0]}</b></a><p class="sm mut" style="margin:2px 0 0">${r[2]}</p></div>`).join("")}</div></div>
+ <div class="grid" style="gap:20px"><div class="card"><h3>Bibliografía recomendada</h3><div class="list" style="gap:0">${BOOKS.map(b=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><b class="sm">${b[0]}</b><p class="sm mut" style="margin:0">${b[1]} · ${b[2]}</p></div>`).join("")}</div></div>
+ <div class="card"><h3>Hábitos de alto rendimiento</h3><ul class="sm" style="padding-left:1.2em;margin:0"><li>Noticias judiciales cada semana.</li><li>Una sentencia completa al mes.</li><li>Inglés jurídico desde primer semestre.</li><li>Debate, Modelo ONU o concursos de litigio.</li><li>Resúmenes propios escritos a mano.</li></ul></div></div></div>`}
+};
+function modGrid(){return `<div class="grid g3">${MODS.map((m,i)=>{const s=modStat(m),mins=m.L.reduce((a,l)=>a+l.min,0),nv=m.L.reduce((a,l)=>a+l.v.length,0);return `<a class="card mod" href="#${m.id}"><span class="num">Módulo ${i+1}</span><h3>${m.t}</h3><p class="mut sm">${m.d}</p><div class="foot"><span>${m.L.length} lecciones · ${mins} min${nv?` · ${nv} videos`:""}</span>${s.r===s.n?'<span class="chip ok">Completo</span>':`<span>${s.p} %</span>`}</div><div class="bar"><i style="width:${s.p}%"></i></div></a>`}).join("")}</div>`}
+
+function modView(m){
+ const i=MODS.indexOf(m),s=modStat(m),n=QUIZ.filter(q=>q[4]===m.id).length;
+ return head(`<a href="#programa">Programa académico</a> · Módulo ${i+1}`,m.t,m.d)+`<div class="grid g2" style="margin-top:20px;align-items:start"><div class="card" style="padding:8px 20px">${m.L.map((l,j)=>`<a href="#${l.id}" class="row" style="text-decoration:none;color:inherit;padding:14px 0;border-bottom:${j<m.L.length-1?"1px solid var(--line)":"0"};flex-wrap:nowrap;gap:14px"><span class="tick ${S.read.includes(l.id)?"on":""}">${S.read.includes(l.id)?'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>':""}</span><span style="flex:1"><b>${i+1}.${j+1} ${l.t}</b><br><span class="mut sm">${l.o}</span></span><span class="mut sm" style="white-space:nowrap">${l.min} min</span></a>`).join("")}</div>
+ <div class="card"><h3>Avance del módulo</h3><div class="row" style="gap:16px;margin:8px 0 16px"><svg class="ring" width="64" height="64" viewBox="0 0 64 64">${ring(s.p,64,7,"var(--gold)","var(--line)")}</svg><div><div style="font-family:'Libre Caslon Text',serif;font-size:28px">${s.p} %</div><div class="mut sm">${s.r} de ${s.n} lecciones</div></div></div>
+ <p class="sm">Evaluación del módulo: ${n} preguntas${S.mods[m.id]!==undefined?` · mejor resultado ${S.mods[m.id]}/${n}`:""}.</p><button class="btn" data-eval="${m.id}">Presentar evaluación</button></div></div>`;
+}
+function lessonView(l){
+ const m=l.m,i=ALL.indexOf(l),prev=ALL[i-1],next=ALL[i+1],done=S.read.includes(l.id);
+ return `<div class="lgrid"><article>${head(`<a href="#programa">Programa</a> · <a href="#${m.id}">Módulo ${l.mi+1}: ${m.t}</a> · Lección ${l.mi+1}.${l.li+1}`,l.t)}
+ <div class="row" style="gap:8px"><span class="chip n">${l.min} min de lectura</span>${l.v.length?`<span class="chip n">${l.v.length} video${l.v.length>1?"s":""}</span>`:""}${done?'<span class="chip ok">Completada</span>':""}</div>
+ <div class="obj"><b>Objetivo de aprendizaje</b>${l.o}</div>
+ <div class="prose">${l.b}</div>
+ <div class="key"><h3>Puntos clave</h3><ul>${l.k.map(k=>`<li>${k}</li>`).join("")}</ul>${l.s.length?`<h3 style="margin-top:14px">Normas y fuentes citadas</h3><div class="src">${l.s.map(s=>`<span class="chip n">${s}</span>`).join("")}</div>`:""}</div>
+ <h2 style="margin-top:28px">Videos de apoyo</h2>
+ <div class="vids">${l.v.map(v=>vid(v[0],YT(v[1]))).join("")}${vid(`Más videos sobre “${l.t}”`,YS(l.q),"Búsqueda seleccionada en YouTube")}</div>
+ <p class="note">Videos de terceros seleccionados por tema. Los marcados como tema general explican la teoría sin referirse a la ley colombiana. Contraste siempre su contenido con la norma vigente.</p>
+ <div class="pager">${prev?`<a class="btn sec" href="#${prev.id}">Anterior</a>`:"<span></span>"}<div class="row"><button class="btn ${done?"sec":""}" data-read="${l.id}">${done?"Marcar como pendiente":"Marcar como completada"}</button>${next?`<a class="btn sec" href="#${next.id}">Siguiente</a>`:""}</div></div></article>
+ <aside class="toc card" style="padding:16px"><h3 style="padding:0 10px">Módulo ${l.mi+1}</h3>${m.L.map(x=>`<a href="#${x.id}" ${x.id===l.id?'aria-current="page"':""}><span class="tick ${S.read.includes(x.id)?"on":""}">${S.read.includes(x.id)?'<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>':""}</span>${x.t}</a>`).join("")}<div style="padding:12px 10px 4px"><button class="btn sec" data-eval="${m.id}" style="width:100%">Evaluar módulo</button></div></aside></div>`;
+}
+
+/* ================= COMPONENTES ================= */
+function artList(){
+ const q=($("#artQ").value||"").toLowerCase().trim();
+ const f=ARTS.filter(a=>!q||String(a.n)===q||(a.t+" "+a.x+" "+a.w).toLowerCase().includes(q));
+ $("#artList").innerHTML=f.length?f.map(a=>{const on=S.arts.includes(a.n);return `<div class="item" style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px"><div class="artn">${a.n}</div><div><div class="row between"><h3 style="margin:0">${a.t}</h3>${on?'<span class="chip ok">Estudiado</span>':""}</div><p style="margin:6px 0">${a.x}</p><p class="sm mut">${a.w}</p><button class="btn ${on?"sec":""}" data-art="${a.n}" style="min-height:40px;padding:6px 14px">${on?"Desmarcar":"Marcar como estudiado"}</button></div></div>`}).join(""):`<p class="mut">No hay artículos para “${esc(q)}”.</p>`;
+}
+function gList(){
+ const q=($("#gQ").value||"").toLowerCase().trim(),k=$("#gK").value;
+ const f=CARDS.filter(c=>(k==="all"||c.k===k)&&(!q||(c.t+" "+c.d).toLowerCase().includes(q))).sort((a,b)=>a.t.localeCompare(b.t,"es"));
+ $("#gList").innerHTML=f.length?f.map(c=>`<tr><td style="width:34%"><b>${c.k==="lat"?`<i>${c.t}</i>`:c.t}</b></td><td>${c.d}</td></tr>`).join(""):`<tr><td colspan="2" class="mut">Sin resultados para “${esc(q)}”.</td></tr>`;
+}
+let deck=[],ci=0,flip=false;
+function buildDeck(){const k=$("#deck").value;deck=CARDS.filter(c=>k==="all"||(k==="pend"?!S.known.includes(c.t):c.k===k));for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}ci=0;flip=false;showCard()}
+function showCard(){
+ const c=deck[ci],el=$("#fc");if(!el)return;
+ $("#deckInfo").textContent=deck.length?`${ci+1} de ${deck.length} · dominadas ${S.known.length} de ${CARDS.length}`:"";
+ if(!c){el.innerHTML=`<div class="t">Mazo dominado</div><div class="d">Elija otro mazo para continuar.</div>`;return}
+ el.innerHTML=`<div class="t">${c.k==="lat"?`<i>${c.t}</i>`:c.t}</div>${flip?`<div class="d">${c.d}</div>`:`<div class="h">${c.k==="lat"?"Latín jurídico":"Terminología"} · pulse para ver la definición</div>`}${S.known.includes(c.t)?'<div class="h">Dominada</div>':""}`;
+}
+const stepCard=d=>{if(!deck.length)return;ci=(ci+d+deck.length)%deck.length;flip=false;showCard()};
+let qz=null,evalMod=null;
+function startQuiz(mod){
+ let idx=QUIZ.map((_,i)=>i).filter(i=>!mod||QUIZ[i][4]===mod);
+ for(let i=idx.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
+ if(!mod)idx=idx.slice(0,10);
+ qz={mod,idx,i:0,ok:0,ans:null};drawQuiz();
+}
+function drawQuiz(){
+ const box=$("#quiz");if(!box)return;
+ if(!qz){box.innerHTML=`<h2>Evaluación general</h2><p>10 preguntas aleatorias de un banco de ${QUIZ.length}, con retroalimentación inmediata.</p><div class="row" style="gap:24px;margin:16px 0"><div><div style="font-family:'Libre Caslon Text',serif;font-size:28px">${S.best}/10</div><div class="mut sm">Mejor resultado</div></div><div><div style="font-family:'Libre Caslon Text',serif;font-size:28px">${S.tries}</div><div class="mut sm">Intentos</div></div></div><button class="btn" id="qStart">Iniciar evaluación</button>`;return}
+ const tot=qz.idx.length,title=qz.mod?`Evaluación: ${MODS.find(m=>m.id===qz.mod).t}`:"Evaluación general";
+ if(qz.i>=tot){const r=qz.ok/tot;box.innerHTML=`<p class="mut sm">${title}</p><h2>Resultado: ${qz.ok} de ${tot}</h2><div class="bar" style="height:10px;margin:12px 0 16px"><i style="width:${r*100}%"></i></div><p>${r>=.8?"Desempeño sobresaliente. Domina los conceptos evaluados.":r>=.5?"Desempeño aceptable. Repase las lecciones relacionadas con las preguntas falladas.":"Conviene repasar el módulo antes de un nuevo intento."}</p><div class="row"><button class="btn" id="qStart" data-m="${qz.mod||""}">Nuevo intento</button>${qz.mod?`<a class="btn sec" href="#${qz.mod}">Volver al módulo</a>`:""}</div>`;return}
+ const q=QUIZ[qz.idx[qz.i]];
+ box.innerHTML=`<div class="row between"><span class="mut sm">${title}</span><span class="chip n">${qz.i+1} de ${tot}</span></div><div class="bar" style="margin:12px 0 18px"><i style="width:${qz.i/tot*100}%"></i></div><h3 style="font-size:20px;font-family:'Libre Caslon Text',serif;font-weight:400">${q[0]}</h3>
+ <div class="opts">${q[1].map((o,j)=>`<button class="opt ${qz.ans!==null?(j===q[2]?"right":j===qz.ans?"wrong":""):""}" data-q="${j}" ${qz.ans!==null?"disabled":""}><span class="lt">${"ABCD"[j]}</span>${o}</button>`).join("")}</div>
+ ${qz.ans!==null?`<div class="key" style="margin-top:0"><h3>${qz.ans===q[2]?"Correcto":"Incorrecto"}</h3><p style="margin:0">${q[3]}</p></div><button class="btn" id="qNext">${qz.i===tot-1?"Ver resultado":"Siguiente pregunta"}</button>`:""}`;
+}
+function fList(){
+ const el=$("#fList");if(!el)return;
+ el.innerHTML=S.fichas.length?S.fichas.map((f,i)=>`<details class="item"><summary>${esc(f.n)}</summary>${[["Magistrado ponente",f.m],["Hechos",f.h],["Problema jurídico",f.p],["Decisión",f.d],["Ratio decidendi",f.r],["Obiter dicta",f.o]].filter(x=>x[1]).map(x=>`<p class="sm"><b>${x[0]}:</b> ${esc(x[1])}</p>`).join("")}<div class="row" style="margin-bottom:16px"><button class="btn sec" data-copy="${i}">Copiar</button><button class="btn sec" data-del="${i}">Eliminar</button></div></details>`).join(""):`<p class="mut sm">Aún no hay fichas. Se sugiere comenzar con la T-760 de 2008.</p>`;
+}
+
+/* ================= ROUTER ================= */
+function render(){
+ const h=(location.hash||"#inicio").slice(1);
+ const L=ALL.find(l=>l.id===h),M=MODS.find(m=>m.id===h);
+ const name=L||M?"programa":views[h]?h:"inicio";
+ document.querySelectorAll("#nav a").forEach(a=>a.dataset.r===name?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ V.innerHTML=L?lessonView(L):M?modView(M):views[name]();
+ if(name==="constitucion"){artList();$("#artQ").addEventListener("input",artList)}
+ if(name==="glosario"){gList();$("#gQ").addEventListener("input",gList);$("#gK").addEventListener("change",gList)}
+ if(name==="tarjetas"){buildDeck();$("#deck").addEventListener("change",buildDeck)}
+ if(name==="evaluacion"){if(evalMod){startQuiz(evalMod);evalMod=null}else{qz=null;drawQuiz()}}
+ if(name==="sentencias"){fList();$("#fForm").addEventListener("submit",e=>{e.preventDefault();const g=id=>$("#"+id).value.trim();S.fichas.unshift({n:g("fN"),m:g("fM"),h:g("fH"),p:g("fP"),d:g("fD"),r:g("fR"),o:g("fO")});save();e.target.reset();fList();toast("Ficha guardada")})}
+ sideMe();drawer(false);
+}
+
+document.addEventListener("click",async e=>{
+ const t=e.target.closest("button");if(!t)return;const d=t.dataset;
+ if(d.read){tog(S.read,d.read);const y=scrollY;render();scrollTo(0,y);if(S.read.includes(d.read))toast("Lección completada");return}
+ if(d.art){tog(S.arts,+d.art);artList();sideMe();return}
+ if(d.eval){evalMod=d.eval;if(location.hash==="#evaluacion")render();else location.hash="evaluacion";return}
+ if(t.id==="fc"){flip=!flip;showCard();return}
+ if(t.id==="cKnow"&&deck[ci]){if(!S.known.includes(deck[ci].t)){S.known.push(deck[ci].t);save()}stepCard(1);return}
+ if(t.id==="cAgain"&&deck[ci]){S.known=S.known.filter(k=>k!==deck[ci].t);save();stepCard(1);return}
+ if(t.id==="cPrev"){stepCard(-1);return}
+ if(t.id==="qStart"){startQuiz(d.m||null);return}
+ if(d.q!==undefined&&qz&&qz.ans===null){qz.ans=+d.q;if(qz.ans===QUIZ[qz.idx[qz.i]][2])qz.ok++;drawQuiz();return}
+ if(t.id==="qNext"){qz.i++;qz.ans=null;if(qz.i>=qz.idx.length){if(qz.mod)S.mods[qz.mod]=Math.max(S.mods[qz.mod]||0,qz.ok);else{S.tries++;S.best=Math.max(S.best,qz.ok)}save();sideMe()}drawQuiz();return}
+ if(d.hint!==undefined){const c=CASOS[+d.hint],ol=$("#hint"+d.hint),n=ol.children.length;if(n<c.p.length)ol.insertAdjacentHTML("beforeend",`<li>${c.p[n]}</li>`);if(n+1>=c.p.length)t.disabled=true;return}
+ if(d.sol!==undefined){$("#sol"+d.sol).classList.toggle("hide");return}
+ if(d.del!==undefined){S.fichas.splice(+d.del,1);save();fList();toast("Ficha eliminada");return}
+ if(d.copy!==undefined){const f=S.fichas[+d.copy];const tx=`${f.n}\nMagistrado ponente: ${f.m}\nHechos: ${f.h}\nProblema jurídico: ${f.p}\nDecisión: ${f.d}\nRatio decidendi: ${f.r}\nObiter dicta: ${f.o}`;try{await navigator.clipboard.writeText(tx);toast("Ficha copiada")}catch(err){toast("No fue posible copiar")}return}
+});
+document.addEventListener("change",e=>{const p=e.target.dataset.pl;if(p!==undefined){tog(S.plan,+p);e.target.closest(".check").classList.toggle("on",e.target.checked);sideMe()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")drawer(false);if(!$("#fc")||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;if(e.key==="ArrowRight")stepCard(1);if(e.key==="ArrowLeft")stepCard(-1)});
+window.addEventListener("hashchange",()=>{render();scrollTo(0,0)});
+render();
+}
+</script>
+</body>
+</html>
